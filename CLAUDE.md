@@ -1,6 +1,6 @@
 # Claude Code Starter Kit
 
-> **Start every project with an unfair advantage.** This repository provides a pre-configured Claude Code environment with 45+ specialized agents, best-practice templates, and a powerful plugin ecosystem.
+> **Start every project with an unfair advantage.** This repository provides a pre-configured Claude Code environment with 54+ specialized agents, 16+ commands, 12 skill sets, best-practice templates, and a powerful plugin ecosystem.
 
 ---
 
@@ -189,6 +189,38 @@ Learn orchestration patterns from a production system.
 
 ---
 
+### 10. Everything Claude Code (Hackathon Winner)
+
+Battle-tested configurations from Affaan Mustafa's Anthropic hackathon-winning setup. 10+ months of daily Claude Code usage distilled into production-ready configs.
+
+#### Agents (`agents/everything-claude/`)
+
+| Agent | Purpose |
+|-------|---------|
+| **planner** | Task planning and breakdown |
+| **architect** | System architecture decisions |
+| **tdd-guide** | Test-driven development guidance |
+| **code-reviewer** | Code review and quality checks |
+| **security-reviewer** | Security vulnerability analysis |
+| **build-error-resolver** | Fix build and compilation errors |
+| **e2e-runner** | End-to-end test execution |
+| **refactor-cleaner** | Code refactoring and cleanup |
+| **doc-updater** | Documentation updates |
+
+#### Commands (16 slash commands)
+
+`/plan`, `/tdd`, `/code-review`, `/e2e`, `/build-fix`, `/checkpoint`, `/verify`, `/learn`, `/orchestrate`, `/refactor-clean`, `/eval`, `/setup-pm`, `/test-coverage`, `/update-codemaps`, `/update-docs`
+
+#### Skills (12 skill sets)
+
+Backend patterns, frontend patterns, coding standards, TDD workflow, security review, verification loop, continuous learning, strategic compact, and more.
+
+#### Rules
+
+Coding style, git workflow, testing, security, performance, patterns, hooks, and agent usage rules.
+
+---
+
 ## Quick Start
 
 1. **Start Claude Code in this directory** to load all agents and settings
@@ -253,7 +285,7 @@ When something breaks: Fix it → Update the tool → Test it → Update the dir
 | Reinvent architecture patterns | Proven 3-layer architecture |
 | Inconsistent code styles | Consistent standards everywhere |
 | Manual plugin installation | 16+ plugins pre-installed |
-| Generic AI assistance | 45 specialized domain experts |
+| Generic AI assistance | 54+ specialized domain experts |
 | Learn security best practices | Security rules built-in |
 | Figure out project structure | Production-ready templates |
 
@@ -263,9 +295,20 @@ When something breaks: Fix it → Update the tool → Test it → Update the dir
 
 ```
 USE THIS BEFORE ANY PROJECT/
-├── agents/                 # 45 specialized agent definitions
+├── agents/                 # 54+ specialized agent definitions
 │   ├── (37 general agents)
-│   └── homio-os/          # 8 domain-specific agents
+│   ├── homio-os/          # 8 domain-specific agents
+│   └── everything-claude/ # 9 hackathon-winning agents
+├── commands/              # Custom slash commands (16 commands)
+├── skills/                # Workflow definitions (12 skill sets)
+├── hooks/                 # Claude Code hooks
+├── rules/                 # Coding rules and standards
+├── mcp-configs/           # MCP server configurations
+├── contexts/              # Context files
+├── scripts/               # Utility scripts
+├── examples/              # Example configurations
+├── tests/                 # Test files
+├── plugins/               # Plugin configurations
 ├── templates/
 │   ├── README.md          # Template documentation
 │   └── CLAUDE.md          # Project template to copy
