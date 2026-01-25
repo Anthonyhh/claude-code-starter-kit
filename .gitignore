@@ -1,0 +1,24 @@
+# Sensitive files - NEVER commit
+.credentials.json
+credentials.json
+token.json
+
+# Session/history data - machine specific
+history.jsonl
+stats-cache.json
+
+# Internal Claude Code directories - machine specific
+debug/
+file-history/
+ide/
+plans/
+plugins/
+projects/
+shell-snapshots/
+statsig/
+telemetry/
+todos/
+
+# OS files
+.DS_Store
+Thumbs.db

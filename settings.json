@@ -1,0 +1,56 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(git:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Bash(curl:*)",
+      "Bash(node:*)",
+      "Bash(python:*)",
+      "Bash(docker:*)",
+      "Bash(docker-compose:*)"
+    ],
+    "deny": []
+  },
+  "preferences": {
+    "codeStyle": {
+      "indentation": "spaces",
+      "indentSize": 2,
+      "quotes": "single",
+      "semicolons": true,
+      "trailingComma": "es5"
+    },
+    "typescript": {
+      "strict": true,
+      "noAny": true
+    },
+    "testing": {
+      "framework": "vitest",
+      "coverage": true
+    }
+  },
+  "mcpServers": {
+    "context7": {
+      "enabled": true,
+      "description": "Library documentation lookup"
+    }
+  },
+  "agents": {
+    "defaultModel": "claude-opus-4-5",
+    "enabledCategories": [
+      "development",
+      "testing",
+      "design",
+      "marketing",
+      "analytics",
+      "operations"
+    ]
+  }
+}
