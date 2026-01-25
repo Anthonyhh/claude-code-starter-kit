@@ -29,6 +29,7 @@ These plugins are already configured and ready:
 | Plugin | Purpose |
 |--------|---------|
 | **GSD (Get Shit Done)** | Meta-prompting & spec-driven development system - the workflow engine |
+| **claude-mem** | AI-powered session memory - captures, compresses & injects context (~10x token savings) |
 | **NotebookLM MCP** | Research with Google NotebookLM - grounded, citation-backed answers |
 | **context7** | Library documentation lookup - get accurate API references |
 | **frontend-design** | Production-grade UI/UX with high design quality |
@@ -191,11 +192,39 @@ Learn orchestration patterns from a production system.
 ## Quick Start
 
 1. **Start Claude Code in this directory** to load all agents and settings
-2. **Run `/gsd:help`** to see all GSD workflow commands
-3. **Run `/gsd:new-project`** to start a new project with deep context gathering
-4. **Copy `templates/CLAUDE.md`** to your new project for project-specific instructions
-5. **Reference agents** like `@frontend-developer` for specialized help
-6. **Use plugins** for documentation lookup, deployment, testing, and more
+2. **Install required plugins** (see Plugin Installation below)
+3. **Run `/gsd:help`** to see all GSD workflow commands
+4. **Run `/gsd:new-project`** to start a new project with deep context gathering
+5. **Copy `templates/CLAUDE.md`** to your new project for project-specific instructions
+6. **Reference agents** like `@frontend-developer` for specialized help
+
+---
+
+## Plugin Installation
+
+Some plugins require manual installation after cloning this repo:
+
+### GSD (Get Shit Done)
+```bash
+npx get-shit-done-cc --claude --global
+```
+
+### claude-mem (Session Memory)
+```
+/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem
+```
+Then restart Claude Code. Web viewer at `http://localhost:37777`
+
+### NotebookLM MCP
+```bash
+pip install notebooklm-mcp-server
+claude mcp add --scope user notebooklm-mcp notebooklm-mcp
+notebooklm-mcp-auth  # Authenticate with Google
+```
+
+### Other Plugins
+Most other plugins are auto-installed via the Claude Code marketplace or are already configured in `.claude/settings.json`.
 
 ---
 
@@ -223,7 +252,7 @@ When something breaks: Fix it → Update the tool → Test it → Update the dir
 | Inconsistent AI-generated code | GSD workflow ensures reliability |
 | Reinvent architecture patterns | Proven 3-layer architecture |
 | Inconsistent code styles | Consistent standards everywhere |
-| Manual plugin installation | 15+ plugins pre-installed |
+| Manual plugin installation | 16+ plugins pre-installed |
 | Generic AI assistance | 45 specialized domain experts |
 | Learn security best practices | Security rules built-in |
 | Figure out project structure | Production-ready templates |
