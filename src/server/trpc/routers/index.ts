@@ -4,6 +4,7 @@
 
 import { router } from '../trpc';
 import { auditRouter } from './audit';
+import { authRouter } from './auth';
 
 /**
  * Root router with all sub-routers.
@@ -11,6 +12,7 @@ import { auditRouter } from './audit';
  */
 export const appRouter = router({
   audit: auditRouter,
+  auth: authRouter,
 });
 
 /**

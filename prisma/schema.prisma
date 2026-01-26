@@ -122,6 +122,18 @@ model User {
   updatedAt DateTime   @updatedAt @map("updated_at")
   deletedAt DateTime?  @map("deleted_at")
 
+  // MFA fields (AUTH-04)
+  mfaSecret        String?   @map("mfa_secret")
+  mfaSecretPending String?   @map("mfa_secret_pending")
+  mfaBackupCodes   String[]  @map("mfa_backup_codes")
+  mfaVerifiedAt    DateTime? @map("mfa_verified_at")
+
+  // Consent tracking (SEC-06/SEC-07 PDPL/GDPR)
+  consentTermsAt     DateTime? @map("consent_terms_at")
+  consentPrivacyAt   DateTime? @map("consent_privacy_at")
+  consentMarketing   Boolean   @default(false) @map("consent_marketing")
+  consentMarketingAt DateTime? @map("consent_marketing_at")
+
   // Relations
   tenant         Tenant          @relation(fields: [tenantId], references: [id])
   profile        Profile?
