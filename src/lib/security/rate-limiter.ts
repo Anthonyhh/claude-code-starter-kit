@@ -41,6 +41,19 @@ export const apiRateLimiter = redis
   : null;
 
 /**
+ * Rate limiter for password reset requests
+ * 3 attempts per hour to prevent abuse
+ */
+export const passwordResetRateLimiter = redis
+  ? new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(3, '1 h'),
+      analytics: true,
+      prefix: 'ratelimit:password-reset',
+    })
+  : null;
+
+/**
  * Rate limit check result
  */
 export interface RateLimitResult {
@@ -55,11 +68,27 @@ export interface RateLimitResult {
  */
 export async function checkRateLimit(
   identifier: string,
-  type: 'login' | 'api'
+  type: 'login' | 'api' | 'password-reset'
 ): Promise<RateLimitResult> {
-  const limiter = type === 'login' ? loginRateLimiter : apiRateLimiter;
-  const limit = type === 'login' ? 5 : 100;
-  const windowMs = type === 'login' ? 15 * 60 * 1000 : 60 * 1000;
+  const limiterMap = {
+    login: loginRateLimiter,
+    api: apiRateLimiter,
+    'password-reset': passwordResetRateLimiter,
+  };
+  const limitMap = {
+    login: 5,
+    api: 100,
+    'password-reset': 3,
+  };
+  const windowMsMap = {
+    login: 15 * 60 * 1000,
+    api: 60 * 1000,
+    'password-reset': 60 * 60 * 1000,
+  };
+
+  const limiter = limiterMap[type];
+  const limit = limitMap[type];
+  const windowMs = windowMsMap[type];
 
   if (limiter) {
     const result = await limiter.limit(identifier);
@@ -192,9 +221,9 @@ export async function clearFailedLogins(emailOrPhone: string): Promise<void> {
  */
 export class RateLimiter {
   private identifier: string;
-  private type: 'login' | 'api';
+  private type: 'login' | 'api' | 'password-reset';
 
-  constructor(identifier: string, type: 'login' | 'api' = 'api') {
+  constructor(identifier: string, type: 'login' | 'api' | 'password-reset' = 'api') {
     this.identifier = identifier;
     this.type = type;
   }

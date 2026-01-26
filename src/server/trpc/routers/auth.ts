@@ -28,6 +28,7 @@ import {
 import { auditLog, AuditAction, EntityType } from '@/lib/audit';
 import { checkRateLimit, recordFailedLogin, clearFailedLogins, isAccountLocked } from '@/lib/security/rate-limiter';
 import { createSession } from '@/lib/auth/session';
+import { requestPasswordReset, resetPassword, changePassword } from '@/lib/auth/password-reset';
 
 /**
  * Auth router with registration flow procedures.
@@ -609,5 +610,88 @@ export const authRouter = router({
       });
 
       return { success: true };
+    }),
+
+  // =========================================================================
+  // PASSWORD RESET FLOW (AUTH-10)
+  // =========================================================================
+
+  /**
+   * Request password reset email.
+   * Always returns success to prevent email enumeration attacks.
+   */
+  requestPasswordReset: publicProcedure
+    .input(z.object({
+      email: z.string().email('Please enter a valid email address'),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      // Rate limiting to prevent abuse
+      const rateLimit = await checkRateLimit(ctx.ipAddress || input.email, 'password-reset');
+      if (!rateLimit.success) {
+        throw new TRPCError({
+          code: 'TOO_MANY_REQUESTS',
+          message: `Too many reset requests. Try again in ${rateLimit.retryAfter} seconds.`,
+        });
+      }
+
+      return requestPasswordReset(
+        input.email,
+        ctx.ipAddress,
+        ctx.userAgent
+      );
+    }),
+
+  /**
+   * Complete password reset with new password.
+   * User must be authenticated via the reset token from email link.
+   */
+  resetPassword: publicProcedure
+    .input(z.object({
+      newPassword: z.string().min(1, 'Password is required'),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const result = await resetPassword(
+        input.newPassword,
+        ctx.ipAddress,
+        ctx.userAgent
+      );
+
+      if (!result.success && result.errors) {
+        throw new TRPCError({
+          code: 'BAD_REQUEST',
+          message: result.errors.join(', '),
+        });
+      }
+
+      return result;
+    }),
+
+  /**
+   * Change password for authenticated user (from settings page).
+   * Requires current password verification.
+   */
+  changePassword: protectedProcedure
+    .input(z.object({
+      currentPassword: z.string().min(1, 'Current password is required'),
+      newPassword: z.string().min(1, 'New password is required'),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const result = await changePassword(
+        input.currentPassword,
+        input.newPassword,
+        ctx.user.id,
+        ctx.tenantId,
+        ctx.ipAddress,
+        ctx.userAgent
+      );
+
+      if (!result.success && result.errors) {
+        throw new TRPCError({
+          code: 'BAD_REQUEST',
+          message: result.errors.join(', '),
+        });
+      }
+
+      return result;
     }),
 });
