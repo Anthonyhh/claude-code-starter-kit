@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2025-01-25)
 ## Current Position
 
 Phase: 1 of 4 (Foundation)
-Plan: 4 of 11 in current phase (01-01, 01-02, 01-03, 01-04 complete)
+Plan: 5 of 11 in current phase (01-01, 01-02, 01-03, 01-04, 01-05 complete)
 Status: In progress
-Last activity: 2026-01-26 - Completed 01-03-PLAN.md (User Registration Flow)
+Last activity: 2026-01-26 - Completed 01-05-PLAN.md (Login Flow with MFA)
 
-Progress: [████░░░░░░] 36%
+Progress: [█████░░░░░] 45%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 10 min
-- Total execution time: 0.65 hours
+- Total plans completed: 5
+- Average duration: 11 min
+- Total execution time: 0.9 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 4 | 39 min | 10 min |
+| 01-foundation | 5 | 54 min | 11 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (10 min), 01-04 (8 min), 01-02 (9 min), 01-03 (12 min)
+- Last 5 plans: 01-01 (10 min), 01-04 (8 min), 01-02 (9 min), 01-03 (12 min), 01-05 (15 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -57,6 +57,9 @@ Recent decisions affecting current work:
 - TOTP MFA with otplib: Industry standard, 30s window, ±1 step tolerance (01-03)
 - k-anonymity for breach check: Only first 5 chars of password SHA1 sent to HIBP (01-03)
 - Session storage for auth state: pendingVerification and pendingMFA for cross-page navigation (01-03)
+- UA parsing at display time: Store raw userAgent, parse when displaying sessions (01-05)
+- IP geolocation via ip-api.com: Free tier with graceful fallback (01-05)
+- Session expiry 7 days: Default refresh token lifetime (01-05)
 
 ### Pending Todos
 
@@ -78,10 +81,16 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: Completed 01-03-PLAN.md (User Registration Flow)
+Stopped at: Completed 01-05-PLAN.md (Login Flow with MFA)
 Resume file: None
 
 ## Recently Completed
+
+### Plan 01-05: Login Flow with MFA and Session Management
+- **Duration:** 15 min
+- **Commits:** ec36293, 9890428, 564fe8c
+- **Key files:** src/lib/auth/session.ts, src/app/(auth)/login/, src/app/(dashboard)/, src/server/trpc/routers/session.ts
+- **Summary:** .planning/phases/01-foundation/01-05-SUMMARY.md
 
 ### Plan 01-03: User Registration Flow
 - **Duration:** 12 min
