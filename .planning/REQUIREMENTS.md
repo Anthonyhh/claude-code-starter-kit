@@ -105,7 +105,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **ADMIN-07**: Admin can view immutable audit log of all actions
 - [ ] **ADMIN-08**: Admin can search audit log by user, action, date range
 - [ ] **ADMIN-09**: Admin can export audit log to CSV
-- [ ] **ADMIN-10**: Role-based access control (admin vs club manager)
+- [ ] **ADMIN-10**: Role-based access control (admin vs club_manager)
 
 ### Compliance & Security
 
@@ -173,15 +173,92 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 to AUTH-10 | Phase 1 | Pending |
-| KYC-01 to KYC-11 | Phase 1 | Pending |
-| DEAL-01 to DEAL-10 | Phase 2 | Pending |
-| CONT-01 to CONT-11 | Phase 2 | Pending |
-| PAY-01 to PAY-11 | Phase 3 | Pending |
-| DIST-01 to DIST-05 | Phase 3 | Pending |
-| DASH-01 to DASH-08 | Phase 4 | Pending |
-| ADMIN-01 to ADMIN-10 | Phase 4 | Pending |
-| SEC-01 to SEC-10 | Phase 1 | Pending |
+| AUTH-01 | Phase 1: Foundation | Pending |
+| AUTH-02 | Phase 1: Foundation | Pending |
+| AUTH-03 | Phase 1: Foundation | Pending |
+| AUTH-04 | Phase 1: Foundation | Pending |
+| AUTH-05 | Phase 1: Foundation | Pending |
+| AUTH-06 | Phase 1: Foundation | Pending |
+| AUTH-07 | Phase 1: Foundation | Pending |
+| AUTH-08 | Phase 1: Foundation | Pending |
+| AUTH-09 | Phase 1: Foundation | Pending |
+| AUTH-10 | Phase 1: Foundation | Pending |
+| KYC-01 | Phase 1: Foundation | Pending |
+| KYC-02 | Phase 1: Foundation | Pending |
+| KYC-03 | Phase 1: Foundation | Pending |
+| KYC-04 | Phase 1: Foundation | Pending |
+| KYC-05 | Phase 1: Foundation | Pending |
+| KYC-06 | Phase 1: Foundation | Pending |
+| KYC-07 | Phase 1: Foundation | Pending |
+| KYC-08 | Phase 1: Foundation | Pending |
+| KYC-09 | Phase 1: Foundation | Pending |
+| KYC-10 | Phase 1: Foundation | Pending |
+| KYC-11 | Phase 1: Foundation | Pending |
+| SEC-01 | Phase 1: Foundation | Pending |
+| SEC-02 | Phase 1: Foundation | Pending |
+| SEC-03 | Phase 1: Foundation | Pending |
+| SEC-04 | Phase 1: Foundation | Pending |
+| SEC-05 | Phase 1: Foundation | Pending |
+| SEC-06 | Phase 1: Foundation | Pending |
+| SEC-07 | Phase 1: Foundation | Pending |
+| SEC-08 | Phase 1: Foundation | Pending |
+| SEC-09 | Phase 1: Foundation | Pending |
+| SEC-10 | Phase 1: Foundation | Pending |
+| DEAL-01 | Phase 2: Investment Operations | Pending |
+| DEAL-02 | Phase 2: Investment Operations | Pending |
+| DEAL-03 | Phase 2: Investment Operations | Pending |
+| DEAL-04 | Phase 2: Investment Operations | Pending |
+| DEAL-05 | Phase 2: Investment Operations | Pending |
+| DEAL-06 | Phase 2: Investment Operations | Pending |
+| DEAL-07 | Phase 2: Investment Operations | Pending |
+| DEAL-08 | Phase 2: Investment Operations | Pending |
+| DEAL-09 | Phase 2: Investment Operations | Pending |
+| DEAL-10 | Phase 2: Investment Operations | Pending |
+| CONT-01 | Phase 2: Investment Operations | Pending |
+| CONT-02 | Phase 2: Investment Operations | Pending |
+| CONT-03 | Phase 2: Investment Operations | Pending |
+| CONT-04 | Phase 2: Investment Operations | Pending |
+| CONT-05 | Phase 2: Investment Operations | Pending |
+| CONT-06 | Phase 2: Investment Operations | Pending |
+| CONT-07 | Phase 2: Investment Operations | Pending |
+| CONT-08 | Phase 2: Investment Operations | Pending |
+| CONT-09 | Phase 2: Investment Operations | Pending |
+| CONT-10 | Phase 2: Investment Operations | Pending |
+| CONT-11 | Phase 2: Investment Operations | Pending |
+| PAY-01 | Phase 3: Payment Processing | Pending |
+| PAY-02 | Phase 3: Payment Processing | Pending |
+| PAY-03 | Phase 3: Payment Processing | Pending |
+| PAY-04 | Phase 3: Payment Processing | Pending |
+| PAY-05 | Phase 3: Payment Processing | Pending |
+| PAY-06 | Phase 3: Payment Processing | Pending |
+| PAY-07 | Phase 3: Payment Processing | Pending |
+| PAY-08 | Phase 3: Payment Processing | Pending |
+| PAY-09 | Phase 3: Payment Processing | Pending |
+| PAY-10 | Phase 3: Payment Processing | Pending |
+| PAY-11 | Phase 3: Payment Processing | Pending |
+| DIST-01 | Phase 3: Payment Processing | Pending |
+| DIST-02 | Phase 3: Payment Processing | Pending |
+| DIST-03 | Phase 3: Payment Processing | Pending |
+| DIST-04 | Phase 3: Payment Processing | Pending |
+| DIST-05 | Phase 3: Payment Processing | Pending |
+| DASH-01 | Phase 4: Operations Dashboard | Pending |
+| DASH-02 | Phase 4: Operations Dashboard | Pending |
+| DASH-03 | Phase 4: Operations Dashboard | Pending |
+| DASH-04 | Phase 4: Operations Dashboard | Pending |
+| DASH-05 | Phase 4: Operations Dashboard | Pending |
+| DASH-06 | Phase 4: Operations Dashboard | Pending |
+| DASH-07 | Phase 4: Operations Dashboard | Pending |
+| DASH-08 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-01 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-02 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-03 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-04 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-05 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-06 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-07 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-08 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-09 | Phase 4: Operations Dashboard | Pending |
+| ADMIN-10 | Phase 4: Operations Dashboard | Pending |
 
 **Coverage:**
 - v1 requirements: 77 total
@@ -190,4 +267,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2025-01-25*
-*Last updated: 2025-01-25 after initial definition*
+*Last updated: 2026-01-25 after roadmap creation*
