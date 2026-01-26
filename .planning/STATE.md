@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2025-01-25)
 ## Current Position
 
 Phase: 1 of 4 (Foundation)
-Plan: 9 of 11 in current phase (01-01 through 01-09 complete)
+Plan: 10 of 11 in current phase (01-01 through 01-10 complete)
 Status: In progress
-Last activity: 2026-01-26 - Completed 01-09-PLAN.md (Admin KYC Review Queue)
+Last activity: 2026-01-26 - Completed 01-10-PLAN.md (Accredited Investor Attestation & KYC Expiry)
 
-Progress: [█████████░] 82%
+Progress: [██████████░] 91%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
+- Total plans completed: 10
 - Average duration: 10 min
-- Total execution time: 1.5 hours
+- Total execution time: 1.7 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 9 | 92 min | 10 min |
+| 01-foundation | 10 | 104 min | 10 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-06 (5 min), 01-08 (10 min), 01-07 (14 min), 01-09 (9 min)
+- Last 5 plans: 01-07 (14 min), 01-08 (10 min), 01-09 (9 min), 01-10 (12 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -70,6 +70,10 @@ Recent decisions affecting current work:
 - Resend v4 for email notifications: Node 18 compatible, graceful disabled mode for dev (01-09)
 - Signed URLs for admin document viewing: 1-hour expiry for secure access (01-09)
 - Activate user on KYC approval: User status changes to 'active' when approved (01-09)
+- Saudi CMA accredited investor criteria: Income (SAR 600k+), net worth (SAR 1M+), or professional qualification (01-10)
+- Electronic signature via typed name: Legally valid with timestamp and IP tracking (01-10)
+- 12-month KYC validity period: Per Saudi CMA compliance requirement (01-10)
+- 30-day warning period with weekly reminders: Max 4 warnings before expiry (01-10)
 
 ### Pending Todos
 
@@ -86,6 +90,7 @@ None yet.
 - User needs to set up OpenSanctions API key for production screening (optional for dev)
 - User needs to create kyc-documents storage bucket in Supabase
 - User needs to set up Resend API key for production email notifications (optional for dev)
+- User needs to deploy check-kyc-expiry Edge Function and configure cron schedule
 
 **Phase 3 Readiness:**
 - Saudi regulatory stance on crypto payments needs clarification (SAMA restrictions)
@@ -94,10 +99,16 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: Completed 01-09-PLAN.md (Admin KYC Review Queue)
+Stopped at: Completed 01-10-PLAN.md (Accredited Investor Attestation & KYC Expiry)
 Resume file: None
 
 ## Recently Completed
+
+### Plan 01-10: Accredited Investor Attestation & KYC Expiry
+- **Duration:** 12 min
+- **Commits:** e0adfab, 6e45ccf
+- **Key files:** src/lib/kyc/attestation.ts, src/lib/kyc/expiry.ts, supabase/functions/check-kyc-expiry/, src/app/(dashboard)/kyc/attest/
+- **Summary:** .planning/phases/01-foundation/01-10-SUMMARY.md
 
 ### Plan 01-09: Admin KYC Review Queue
 - **Duration:** 9 min
