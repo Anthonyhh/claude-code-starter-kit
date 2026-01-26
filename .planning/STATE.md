@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2025-01-25)
 ## Current Position
 
 Phase: 1 of 4 (Foundation)
-Plan: 1 of 11 in current phase
+Plan: 2 of 11 in current phase (01-01, 01-04 complete)
 Status: In progress
-Last activity: 2026-01-26 - Completed 01-01-PLAN.md (Database Schema and Infrastructure)
+Last activity: 2026-01-26 - Completed 01-04-PLAN.md (Security Infrastructure)
 
-Progress: [█░░░░░░░░░] 9%
+Progress: [██░░░░░░░░] 18%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 10 min
-- Total execution time: 0.17 hours
+- Total plans completed: 2
+- Average duration: 9 min
+- Total execution time: 0.30 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 1 | 10 min | 10 min |
+| 01-foundation | 2 | 18 min | 9 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (10 min)
-- Trend: Not established
+- Last 5 plans: 01-01 (10 min), 01-04 (8 min)
+- Trend: Stable
 
 *Updated after each plan completion*
 
@@ -48,6 +48,8 @@ Recent decisions affecting current work:
 - Node 18 compatibility: Using Prisma 5.22 and Supabase 2.45 due to Node 18 requirement (01-01)
 - JWT-first tenant lookup: auth.tenant_id() checks JWT claims first, falls back to users table (01-01)
 - Immutable audit logs: No UPDATE/DELETE policies for compliance (01-01)
+- Upstash Redis for rate limiting: Serverless-compatible, in-memory fallback for dev (01-04)
+- AES-256-GCM for encryption: Authenticated encryption with random IV per operation (01-04)
 
 ### Pending Todos
 
@@ -60,6 +62,7 @@ None yet.
 - PDPL data residency implementation details (database region selection)
 - KYC provider selection (Sumsub vs Persona vs ComplyCube) requires pilot testing
 - User needs to set up Supabase project and configure .env file
+- User needs to set up Upstash Redis for production rate limiting (optional for dev)
 
 **Phase 3 Readiness:**
 - Saudi regulatory stance on crypto payments needs clarification (SAMA restrictions)
@@ -67,11 +70,17 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-26T01:25:40Z
-Stopped at: Completed 01-01-PLAN.md (Database Schema and Infrastructure)
+Last session: 2026-01-26T01:37:23Z
+Stopped at: Completed 01-04-PLAN.md (Security Infrastructure)
 Resume file: None
 
 ## Recently Completed
+
+### Plan 01-04: Security Infrastructure
+- **Duration:** 8 min
+- **Commits:** e8ef0a5, 833c45e, c82aeed
+- **Key files:** src/lib/security/, src/middleware.ts, next.config.ts
+- **Summary:** .planning/phases/01-foundation/01-04-SUMMARY.md
 
 ### Plan 01-01: Database Schema and Infrastructure Setup
 - **Duration:** 10 min
