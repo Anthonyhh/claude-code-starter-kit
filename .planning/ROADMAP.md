@@ -23,6 +23,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Goal**: Platform has multi-tenant architecture with compliance infrastructure that gates all investment activity
 **Depends on**: Nothing (first phase)
 **Requirements**: AUTH-01 to AUTH-10 (10), KYC-01 to KYC-11 (11), SEC-01 to SEC-10 (10)
+
+**Deferred to Phase 2:**
+- **SEC-06 (PDPL)** / **SEC-07 (GDPR)**: Full compliance (data access requests, deletion rights, data residency tracking). Phase 1 includes basic consent tracking at registration with timestamp storage.
+- **SEC-08 (Data Retention)**: Automated enforcement deferred. Phase 1 documents as manual policy - admin reviews and purges expired data quarterly.
 **Success Criteria** (what must be TRUE):
   1. User can register with email or phone, receive OTP within 30 seconds, and complete MFA setup
   2. User can log in with credentials + MFA, stay logged in across sessions, and view active sessions with device info
@@ -36,8 +40,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [ ] 01-01: Project setup + database schema + RLS policies (Wave 1)
-- [ ] 01-02: Audit logging infrastructure (Wave 1)
-- [ ] 01-03: User registration with OTP, password breach checking, MFA (Wave 2)
+- [ ] 01-02: Audit logging infrastructure + compliance reports (Wave 2)
+- [ ] 01-03: User registration with OTP, password breach checking, MFA, consent tracking (Wave 2)
 - [ ] 01-04: Security infrastructure - rate limiting, encryption, headers (Wave 2)
 - [ ] 01-05: Login flow with MFA and session management (Wave 3)
 - [ ] 01-06: Password reset flow (Wave 3)
