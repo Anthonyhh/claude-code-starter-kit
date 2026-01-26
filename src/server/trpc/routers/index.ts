@@ -3,6 +3,7 @@
  */
 
 import { router } from '../trpc';
+import { adminRouter } from './admin';
 import { auditRouter } from './audit';
 import { authRouter } from './auth';
 import { complianceRouter } from './compliance';
@@ -14,6 +15,7 @@ import { sessionRouter } from './session';
  * Add new routers here as they are created.
  */
 export const appRouter = router({
+  admin: adminRouter,
   audit: auditRouter,
   auth: authRouter,
   compliance: complianceRouter,
