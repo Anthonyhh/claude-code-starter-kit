@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2025-01-25)
 ## Current Position
 
 Phase: 1 of 4 (Foundation)
-Plan: 6 of 11 in current phase (01-01, 01-02, 01-03, 01-04, 01-05, 01-06 complete)
+Plan: 7 of 11 in current phase (01-01 through 01-08 complete, skipped 01-07)
 Status: In progress
-Last activity: 2026-01-26 - Completed 01-06-PLAN.md (Password Reset Flow)
+Last activity: 2026-01-26 - Completed 01-08-PLAN.md (Sanctions and PEP Screening)
 
-Progress: [██████░░░░] 55%
+Progress: [███████░░░] 64%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
+- Total plans completed: 7
 - Average duration: 10 min
-- Total execution time: 1.0 hours
+- Total execution time: 1.2 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 6 | 59 min | 10 min |
+| 01-foundation | 7 | 69 min | 10 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (8 min), 01-02 (9 min), 01-03 (12 min), 01-05 (15 min), 01-06 (5 min)
+- Last 5 plans: 01-03 (12 min), 01-05 (15 min), 01-06 (5 min), 01-08 (10 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -62,6 +62,8 @@ Recent decisions affecting current work:
 - Session expiry 7 days: Default refresh token lifetime (01-05)
 - Email enumeration protection: Always return success on password reset request (01-06)
 - Password reset rate limiting: 3 requests per hour per IP/email (01-06)
+- OpenSanctions for sanctions/PEP screening: Free tier for dev, graceful degradation when unavailable (01-08)
+- 70% confidence threshold for confirmed matches: Below flagged as potential for manual review (01-08)
 
 ### Pending Todos
 
@@ -75,6 +77,7 @@ None yet.
 - KYC provider selection (Sumsub vs Persona vs ComplyCube) requires pilot testing
 - User needs to set up Supabase project and configure .env file
 - User needs to set up Upstash Redis for production rate limiting (optional for dev)
+- User needs to set up OpenSanctions API key for production screening (optional for dev)
 
 **Phase 3 Readiness:**
 - Saudi regulatory stance on crypto payments needs clarification (SAMA restrictions)
@@ -83,10 +86,16 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: Completed 01-06-PLAN.md (Password Reset Flow)
+Stopped at: Completed 01-08-PLAN.md (Sanctions and PEP Screening)
 Resume file: None
 
 ## Recently Completed
+
+### Plan 01-08: Sanctions and PEP Screening
+- **Duration:** 10 min
+- **Commits:** ef3c8b5, 90b81f9, 27f543f
+- **Key files:** src/lib/compliance/sanctions.ts, src/lib/compliance/pep.ts, src/server/trpc/routers/compliance.ts
+- **Summary:** .planning/phases/01-foundation/01-08-SUMMARY.md
 
 ### Plan 01-06: Password Reset Flow
 - **Duration:** 5 min
@@ -117,9 +126,3 @@ Resume file: None
 - **Commits:** e8ef0a5, 833c45e, c82aeed
 - **Key files:** src/lib/security/, src/middleware.ts, next.config.ts
 - **Summary:** .planning/phases/01-foundation/01-04-SUMMARY.md
-
-### Plan 01-01: Database Schema and Infrastructure Setup
-- **Duration:** 10 min
-- **Commits:** ebcbdb5, d2a8495, 0fa578a
-- **Key files:** prisma/schema.prisma, supabase/migrations/, src/lib/supabase/
-- **Summary:** .planning/phases/01-foundation/01-01-SUMMARY.md
