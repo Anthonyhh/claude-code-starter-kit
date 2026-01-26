@@ -32,10 +32,20 @@ Decimal phases appear between their surrounding integers in numeric order.
   6. All user actions logged in immutable audit trail with who/what/when/from-where captured
   7. Admin can search audit log by user/action/date range and export to CSV for compliance reporting
   8. All sensitive data encrypted at rest (AES-256), all connections use TLS 1.3, API rate limiting enforced
-**Plans**: TBD
+**Plans**: 11 plans
 
 Plans:
-- [ ] TBD during phase planning
+- [ ] 01-01: Project setup + database schema + RLS policies (Wave 1)
+- [ ] 01-02: Audit logging infrastructure (Wave 1)
+- [ ] 01-03: User registration with OTP, password breach checking, MFA (Wave 2)
+- [ ] 01-04: Security infrastructure - rate limiting, encryption, headers (Wave 2)
+- [ ] 01-05: Login flow with MFA and session management (Wave 3)
+- [ ] 01-06: Password reset flow (Wave 3)
+- [ ] 01-07: KYC document upload with quality validation (Wave 4)
+- [ ] 01-08: Sanctions and PEP screening (Wave 4)
+- [ ] 01-09: Admin KYC review queue and notifications (Wave 5)
+- [ ] 01-10: Accredited investor attestation and KYC expiry (Wave 5)
+- [ ] 01-11: Human verification checkpoint (Wave 6)
 
 ### Phase 2: Investment Operations
 **Goal**: KYC-approved users can discover deals, view data rooms, and execute digital subscription agreements
@@ -97,7 +107,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/TBD | Not started | - |
+| 1. Foundation | 0/11 | Planned | - |
 | 2. Investment Operations | 0/TBD | Not started | - |
 | 3. Payment Processing | 0/TBD | Not started | - |
 | 4. Operations Dashboard | 0/TBD | Not started | - |
