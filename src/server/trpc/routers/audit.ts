@@ -10,7 +10,9 @@
 import { z } from 'zod';
 import { router, adminProcedure } from '../trpc';
 import { AuditAction, EntityType } from '@/lib/audit/types';
+import type { AuditLogEntry } from '@/lib/audit/types';
 import { auditLog } from '@/lib/audit/logger';
+import { generateComplianceReportPDF } from '@/lib/compliance/reports';
 
 /**
  * Input schema for listing audit logs.
@@ -247,6 +249,96 @@ export const auditRouter = router({
           start: input.startDate,
           end: input.endDate,
         },
+      };
+    }),
+
+  /**
+   * Export audit logs to PDF format.
+   * Admin only - generates compliance report PDF.
+   *
+   * SEC-03: CMA compliance reporting in PDF format.
+   * Also logs the export action itself for compliance.
+   */
+  exportPDF: adminProcedure
+    .input(
+      z.object({
+        startDate: z.string().datetime(),
+        endDate: z.string().datetime(),
+        includeUserDetails: z.boolean().default(true),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      // Log the export action
+      await auditLog({
+        tenantId: ctx.tenantId,
+        userId: ctx.user.id,
+        action: AuditAction.ADMIN_EXPORTED_AUDIT_LOG,
+        entityType: EntityType.AUDIT_LOG,
+        entityId: null,
+        oldValues: null,
+        newValues: { format: 'pdf', filters: input },
+        ipAddress: ctx.ipAddress,
+        userAgent: ctx.userAgent,
+      });
+
+      // Fetch logs with user join
+      const { data: logs, error: logsError } = await ctx.supabase
+        .from('audit_logs')
+        .select('*, user:users(email)')
+        .eq('tenant_id', ctx.tenantId)
+        .gte('created_at', input.startDate)
+        .lte('created_at', input.endDate)
+        .order('created_at', { ascending: true });
+
+      if (logsError) {
+        throw logsError;
+      }
+
+      // Get tenant info
+      const { data: tenant, error: tenantError } = await ctx.supabase
+        .from('tenants')
+        .select('name')
+        .eq('id', ctx.tenantId)
+        .single();
+
+      if (tenantError) {
+        throw tenantError;
+      }
+
+      // Transform logs to include user_email
+      const transformedLogs: AuditLogEntry[] = (logs ?? []).map((log) => {
+        const userEmail = Array.isArray(log.user) ? log.user[0]?.email : log.user?.email;
+        return {
+          id: log.id,
+          tenant_id: log.tenant_id,
+          user_id: log.user_id,
+          action: log.action,
+          entity_type: log.entity_type,
+          entity_id: log.entity_id,
+          old_values: log.old_values,
+          new_values: log.new_values,
+          ip_address: log.ip_address,
+          user_agent: log.user_agent,
+          created_at: log.created_at,
+          user_email: input.includeUserDetails ? userEmail : undefined,
+        };
+      });
+
+      // Generate PDF
+      const pdf = await generateComplianceReportPDF({
+        logs: transformedLogs,
+        tenantName: tenant?.name ?? 'Unknown',
+        dateRange: { start: input.startDate, end: input.endDate },
+        generatedBy: ctx.user.email,
+      });
+
+      const startDateStr = input.startDate.split('T')[0];
+      const endDateStr = input.endDate.split('T')[0];
+
+      return {
+        pdf,
+        count: transformedLogs.length,
+        filename: `compliance-report-${startDateStr}-to-${endDateStr}.pdf`,
       };
     }),
 });
