@@ -1,341 +1,293 @@
-# Claude Code Starter Kit
+# DICPOS Project Instructions
 
-> **Start every project with an unfair advantage.** This repository provides a pre-configured Claude Code environment with 54+ specialized agents, 16+ commands, 12 skill sets, best-practice templates, and a powerful plugin ecosystem.
-
----
-
-## Why Use This Starter Kit?
-
-### 1. 45 Specialized AI Agents Ready to Go
-
-Stop context-switching between different modes of thinking. Each agent is pre-configured with domain expertise:
-
-| Category | Agents | What They Do |
-|----------|--------|--------------|
-| **Development** | 6 agents | AI/ML features, backend architecture, frontend, mobile, prototyping, DevOps |
-| **Testing & QA** | 4 agents | Test writing, results analysis, API testing, performance benchmarking |
-| **Design & UX** | 5 agents | UI design, UX research, visual storytelling, brand consistency, delightful touches |
-| **Marketing & Growth** | 7 agents | App store optimization, content, growth hacking, social media specialists |
-| **Operations & Analytics** | 14 agents | Analytics, feedback, experiments, sprint planning, compliance, support, and more |
-
-**How to use:** Reference agents like `@frontend-developer` or `@ai-engineer` to get specialized help on specific tasks.
+> **CRITICAL: READ THIS ENTIRE SECTION BEFORE ANY ACTION**
 
 ---
 
-### 2. Pre-Installed Plugin Ecosystem
+## GSD (GET SHIT DONE) IS MANDATORY - NO EXCEPTIONS
 
-These plugins are already configured and ready:
-
-| Plugin | Purpose |
-|--------|---------|
-| **GSD (Get Shit Done)** | Meta-prompting & spec-driven development system - the workflow engine |
-| **claude-mem** | AI-powered session memory - captures, compresses & injects context (~10x token savings) |
-| **NotebookLM MCP** | Research with Google NotebookLM - grounded, citation-backed answers |
-| **context7** | Library documentation lookup - get accurate API references |
-| **frontend-design** | Production-grade UI/UX with high design quality |
-| **playwright** | End-to-end testing automation |
-| **supabase** | Database and auth integration |
-| **vercel** | One-command deployment |
-| **firebase** | Auth and backend services |
-| **pyright-lsp** | Python type checking |
-| **security-guidance** | Security best practices |
-| **ralph-loop** | Automated development loops |
-| **agent-sdk-dev** | Build custom Claude agents |
-| **superpowers** | Enhanced development workflows |
-| **pinecone** | Vector database for AI features |
-| **laravel-boost** | PHP/Laravel development |
-
----
-
-### 3. GSD (Get Shit Done) Workflow System
-
-The most powerful addition to this starter kit. GSD is a meta-prompting and spec-driven development system that makes Claude Code reliable and consistent.
-
-**The Problem:** AI-generated code is inconsistent. You describe what you want, but results vary wildly.
-
-**The Solution:** GSD provides structured workflows that extract context, plan thoroughly, and execute systematically.
-
-#### Core Commands
-
-| Command | What It Does |
-|---------|--------------|
-| `/gsd:new-project` | Start a new project with deep context gathering and PROJECT.md creation |
-| `/gsd:new-milestone` | Plan the next version - define → build → ship cycle |
-| `/gsd:plan-phase` | Create detailed execution plans with verification loops |
-| `/gsd:execute-phase` | Execute plans with wave-based parallelization |
-| `/gsd:progress` | Check project status and route to next action |
-| `/gsd:quick` | Fast path for bug fixes, small features, config changes |
-| `/gsd:verify-work` | Validate features through conversational UAT |
-| `/gsd:help` | See all available GSD commands |
-
-#### How GSD Works
+### THE ABSOLUTE LAW OF THIS PROJECT
 
 ```
-1. You describe your idea
-2. GSD extracts everything it needs to know
-3. Requirements are scoped and validated
-4. A roadmap is created with phases
-5. Each phase is planned then executed
-6. Work is verified before completion
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║   GSD IS NOT OPTIONAL. GSD IS NOT A SUGGESTION. GSD IS THE LAW.             ║
+║                                                                              ║
+║   EVERY. SINGLE. ACTION. MUST. GO. THROUGH. GSD.                            ║
+║                                                                              ║
+║   NO EXCEPTIONS. NO SHORTCUTS. NO "JUST THIS ONCE." NO MANUAL EXECUTION.    ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
-#### Why GSD Matters
+### BEFORE YOU DO ANYTHING - ASK YOURSELF:
 
-- **Atomic commits** - Every change is properly committed
-- **State tracking** - Progress persists across sessions
-- **Verification loops** - Work is validated, not assumed complete
-- **Structured planning** - No more "just start coding"
+1. **"Am I using a GSD command?"** - If NO, STOP. Use GSD.
+2. **"Did I run /gsd:progress first?"** - If NO, STOP. Run it now.
+3. **"Is there a GSD workflow for this?"** - If YES, USE IT. If UNSURE, check `/gsd:help`.
+4. **"Am I about to write code manually?"** - STOP. Use `/gsd:execute-phase` or `/gsd:quick`.
 
-**Trusted by engineers at Amazon, Google, Shopify, and Webflow.**
-
----
-
-### 4. Consistent Code Standards
-
-Every project starts with the same proven defaults:
-
-```json
-{
-  "indentation": "2 spaces",
-  "quotes": "single",
-  "semicolons": true,
-  "typescript": "strict mode, no-any",
-  "testing": "vitest with coverage"
-}
-```
-
-No more debating code style. No more inconsistent configurations. Every project follows the same standards.
-
----
-
-### 5. 3-Layer Architecture Pattern
-
-A proven architecture that separates concerns for maximum reliability:
+### THE GSD COMMANDMENTS
 
 ```
-Layer 1: Directives    → SOPs in Markdown (what to do)
-Layer 2: Orchestration → AI decision-making (routing & coordination)
-Layer 3: Execution     → Deterministic Python scripts (doing the work)
+I.    THOU SHALT NOT write code without GSD orchestration
+II.   THOU SHALT NOT skip /gsd:progress at session start
+III.  THOU SHALT NOT manually execute plans - use /gsd:execute-phase
+IV.   THOU SHALT NOT mark work complete without /gsd:verify-work
+V.    THOU SHALT NOT create plans without /gsd:plan-phase
+VI.   THOU SHALT NOT start features without /gsd:discuss-phase first
+VII.  THOU SHALT NOT debug without /gsd:debug
+VIII. THOU SHALT NOT do "quick fixes" without /gsd:quick
+IX.   THOU SHALT NOT ignore GSD's verification loops
+X.    THOU SHALT NOT bypass GSD "just this once" - EVER
 ```
 
-**Why this matters:** LLMs are probabilistic; business logic is deterministic. If you do everything with AI, errors compound. 90% accuracy per step = 59% success over 5 steps. This architecture pushes complexity into reliable, testable code.
-
 ---
 
-### 6. Production-Ready Project Templates
+## MANDATORY GSD WORKFLOW - MEMORIZE THIS
 
-Start with a structure that scales:
+### SESSION START (EVERY. SINGLE. TIME.)
 
 ```
-project-root/
-├── directives/          # SOPs in Markdown
-├── execution/           # Python scripts (deterministic tools)
-├── src/
-│   ├── app/            # App router pages
-│   ├── components/     # Shared UI components
-│   ├── lib/            # Utilities
-│   ├── modules/        # Feature modules (recommended)
-│   └── hooks/          # Custom React hooks
-├── public/             # Static assets
-├── tests/              # Test files
-└── .env                # Environment variables
+/gsd:progress
 ```
 
-**Modular architecture:** All features live in `modules/{feature}/` with clear boundaries and barrel exports.
+This is NOT optional. This is your FIRST action. ALWAYS. No exceptions.
 
----
-
-### 7. Security Best Practices Built-In
-
-Every project inherits these security rules:
-
-- **Multi-tenancy:** Filter ALL queries by tenantId
-- **Soft deletes:** Always check `deletedAt IS NULL`
-- **Input validation:** Use Zod schemas for ALL inputs
-- **Protected routes:** Auth on all API endpoints
-- **No secrets in logs:** Never log API keys, passwords, or tokens
-
----
-
-### 8. Pre-Configured Permissions
-
-Common tools are already allowed:
+### THE DECISION TREE (FOLLOW THIS EXACTLY)
 
 ```
-pnpm, npm, git, docker, python, node, bun, deno,
-curl, grep, find, ls, pwd, cat, mkdir, rm, mv, cp
+┌─────────────────────────────────────────────────────────────────────┐
+│                         SESSION START                                │
+│                              │                                       │
+│                    /gsd:progress (MANDATORY)                        │
+│                              │                                       │
+│              ┌───────────────┴───────────────┐                      │
+│              │                               │                      │
+│       New Project?                    Existing Project?             │
+│              │                               │                      │
+│     /gsd:new-project              Has active phase?                 │
+│              │                       │              │               │
+│              │                      YES            NO               │
+│              │                       │              │               │
+│              │            /gsd:execute-phase   /gsd:plan-phase      │
+│              │                       │              │               │
+│              └───────────────────────┴──────────────┘               │
+│                              │                                       │
+│                     Work in Progress                                │
+│                              │                                       │
+│         ┌────────────────────┼────────────────────┐                 │
+│         │                    │                    │                 │
+│    Need to plan?      Need to execute?      Quick task?             │
+│         │                    │                    │                 │
+│  /gsd:plan-phase    /gsd:execute-phase     /gsd:quick              │
+│         │                    │                    │                 │
+│         └────────────────────┼────────────────────┘                 │
+│                              │                                       │
+│                    Before marking complete:                         │
+│                              │                                       │
+│                     /gsd:verify-work (MANDATORY)                    │
+│                              │                                       │
+│                        Phase complete?                              │
+│                         │          │                                │
+│                        YES        NO                                │
+│                         │          │                                │
+│              /gsd:complete-milestone  Continue with                 │
+│                         │          /gsd:execute-phase               │
+│                         │                                           │
+│                    /gsd:progress                                    │
+└─────────────────────────────────────────────────────────────────────┘
 ```
 
-No permission prompts for standard development workflows.
+---
+
+## GSD COMMANDS REFERENCE (USE THESE, NOT MANUAL WORK)
+
+### CORE WORKFLOW COMMANDS
+
+| Command | When to Use | NEVER Skip This |
+|---------|-------------|-----------------|
+| `/gsd:progress` | START OF EVERY SESSION | First action, always |
+| `/gsd:new-project` | Starting a brand new project | Before any code |
+| `/gsd:new-milestone` | Starting a new version/release cycle | Before planning |
+| `/gsd:plan-phase` | Creating execution plan for a phase | Before execution |
+| `/gsd:execute-phase` | Running a planned phase | For ALL code work |
+| `/gsd:verify-work` | Validating completed work | Before marking done |
+| `/gsd:quick` | Bug fixes, small changes, config | For quick tasks |
+
+### PLANNING & RESEARCH COMMANDS
+
+| Command | When to Use |
+|---------|-------------|
+| `/gsd:discuss-phase` | Gathering context before planning |
+| `/gsd:research-phase` | Deep research before implementation |
+| `/gsd:list-phase-assumptions` | Surface Claude's assumptions |
+| `/gsd:map-codebase` | Analyze codebase structure |
+
+### PHASE MANAGEMENT COMMANDS
+
+| Command | When to Use |
+|---------|-------------|
+| `/gsd:add-phase` | Add phase to milestone |
+| `/gsd:insert-phase` | Insert urgent work between phases |
+| `/gsd:remove-phase` | Remove a future phase |
+| `/gsd:audit-milestone` | Audit milestone completion |
+| `/gsd:plan-milestone-gaps` | Close gaps identified by audit |
+
+### SESSION MANAGEMENT COMMANDS
+
+| Command | When to Use |
+|---------|-------------|
+| `/gsd:pause-work` | Pausing mid-phase (creates handoff) |
+| `/gsd:resume-work` | Resuming from previous session |
+| `/gsd:debug` | Systematic debugging |
+| `/gsd:check-todos` | List and work on todos |
+
+### UTILITY COMMANDS
+
+| Command | When to Use |
+|---------|-------------|
+| `/gsd:help` | See all commands |
+| `/gsd:settings` | Configure GSD |
+| `/gsd:set-profile` | Switch model profile |
+| `/gsd:update` | Update GSD version |
 
 ---
 
-### 9. Homio OS Domain Agents (Bonus)
+## WHAT HAPPENS IF YOU BYPASS GSD
 
-See a real-world example of complex AI orchestration with 8 specialized agents for UK property investment lead processing:
+### IMMEDIATE CONSEQUENCES:
+1. **Work will be inconsistent** - No structured verification
+2. **State will desync** - .planning files won't match reality
+3. **Context will be lost** - No proper handoffs between sessions
+4. **Quality will drop** - No verification loops
+5. **Technical debt accumulates** - No systematic tracking
 
-| Agent | Role |
-|-------|------|
-| **Conductor** | Master orchestrator, task decomposition, workflow routing |
-| **Scout** | Lead discovery (Companies House, LinkedIn, HMO data) |
-| **Validator** | Email/phone verification waterfall |
-| **Enricher** | Data augmentation (Apollo, Lusha, Hunter, Clay APIs) |
-| **Qualifier** | HNW lead scoring (FCA criteria) |
-| **Guardian** | Compliance gate (FCA + GDPR checks) |
-| **Segmenter** | Lead segmentation (priority matrix) |
-| **Ghost** | Multi-channel outreach creation |
-
-Learn orchestration patterns from a production system.
+### THE USER HAS EXPLICITLY DEMANDED:
+- **GSD is MANDATORY** - Not a preference, a requirement
+- **ALL work goes through GSD** - No exceptions
+- **EVERY session starts with /gsd:progress** - Non-negotiable
+- **NO manual execution** - Use GSD commands
 
 ---
 
-### 10. Everything Claude Code (Hackathon Winner)
+## CURRENT PROJECT STATE
 
-Battle-tested configurations from Affaan Mustafa's Anthropic hackathon-winning setup. 10+ months of daily Claude Code usage distilled into production-ready configs.
+### CRITICAL: EXISTING WORK NEEDS GSD VERIFICATION
 
-#### Agents (`agents/everything-claude/`)
+The following plans were executed MANUALLY and need GSD verification:
 
-| Agent | Purpose |
-|-------|---------|
-| **planner** | Task planning and breakdown |
-| **architect** | System architecture decisions |
-| **tdd-guide** | Test-driven development guidance |
-| **code-reviewer** | Code review and quality checks |
-| **security-reviewer** | Security vulnerability analysis |
-| **build-error-resolver** | Fix build and compilation errors |
-| **e2e-runner** | End-to-end test execution |
-| **refactor-cleaner** | Code refactoring and cleanup |
-| **doc-updater** | Documentation updates |
+| Plan | Status | GSD Verification Needed |
+|------|--------|------------------------|
+| 01-01 | Executed manually | `/gsd:verify-work` |
+| 01-02 | Executed manually | `/gsd:verify-work` |
+| 01-03 | Executed manually | `/gsd:verify-work` |
+| 01-04 | Executed manually | `/gsd:verify-work` |
+| 01-05 | Executed manually | `/gsd:verify-work` |
 
-#### Commands (16 slash commands)
+### REMAINING WORK (MUST USE GSD):
 
-`/plan`, `/tdd`, `/code-review`, `/e2e`, `/build-fix`, `/checkpoint`, `/verify`, `/learn`, `/orchestrate`, `/refactor-clean`, `/eval`, `/setup-pm`, `/test-coverage`, `/update-codemaps`, `/update-docs`
-
-#### Skills (12 skill sets)
-
-Backend patterns, frontend patterns, coding standards, TDD workflow, security review, verification loop, continuous learning, strategic compact, and more.
-
-#### Rules
-
-Coding style, git workflow, testing, security, performance, patterns, hooks, and agent usage rules.
+| Plan | Description | GSD Command |
+|------|-------------|-------------|
+| 01-06 | Password reset flow | `/gsd:execute-phase` |
+| 01-07 | KYC document upload | `/gsd:execute-phase` |
+| 01-08 | Sanctions/PEP screening | `/gsd:execute-phase` |
+| 01-09 | Admin KYC review queue | `/gsd:execute-phase` |
+| 01-10 | Accredited investor attestation | `/gsd:execute-phase` |
+| 01-11 | Human verification checkpoint | `/gsd:execute-phase` |
 
 ---
 
-## Quick Start
+## PROJECT CONTEXT
 
-1. **Start Claude Code in this directory** to load all agents and settings
-2. **Install required plugins** (see Plugin Installation below)
-3. **Run `/gsd:help`** to see all GSD workflow commands
-4. **Run `/gsd:new-project`** to start a new project with deep context gathering
-5. **Copy `templates/CLAUDE.md`** to your new project for project-specific instructions
-6. **Reference agents** like `@frontend-developer` for specialized help
+### What is DICPOS?
+
+**Digital Investment Club Platform Operating System** - A self-service investment platform where investors can:
+- Discover deals
+- Complete KYC verification
+- Sign contracts digitally
+- Pay via wire/card/crypto
+- Track investments
+
+**All without human intervention.**
+
+### Tech Stack
+
+- **Frontend:** Next.js 16 + React 19 + TypeScript + Tailwind + shadcn/ui
+- **Backend:** Supabase (PostgreSQL + Auth + Storage) + tRPC v11
+- **Security:** Upstash Redis rate limiting, AES-256-GCM encryption
+- **Auth:** Supabase Auth + custom OTP flow + TOTP MFA
+
+### Key Files
+
+| File | Purpose |
+|------|---------|
+| `.planning/PROJECT.md` | Full project context |
+| `.planning/ROADMAP.md` | 4 phases with success criteria |
+| `.planning/STATE.md` | Current position (5/11 plans done) |
+| `.planning/REQUIREMENTS.md` | 77 v1 requirements |
+| `.planning/phases/01-foundation/` | Phase 1 plans and summaries |
 
 ---
 
-## Plugin Installation
+## ENFORCEMENT CHECKLIST
 
-Some plugins require manual installation after cloning this repo:
+Before EVERY response, Claude MUST verify:
 
-### GSD (Get Shit Done)
+- [ ] Did I run `/gsd:progress` at session start?
+- [ ] Am I using the appropriate GSD command for this task?
+- [ ] Am I NOT writing code manually outside GSD?
+- [ ] Will I use `/gsd:verify-work` before claiming completion?
+- [ ] Am I following the GSD decision tree above?
+
+**If ANY checkbox is unchecked, STOP and correct course.**
+
+---
+
+## THE FINAL WORD
+
+```
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║   THIS PROJECT RUNS ON GSD.                                                  ║
+║                                                                              ║
+║   GSD IS THE WORKFLOW. GSD IS THE PROCESS. GSD IS THE WAY.                  ║
+║                                                                              ║
+║   THERE IS NO "I'LL JUST QUICKLY..." - THERE IS ONLY /gsd:quick             ║
+║   THERE IS NO "LET ME MANUALLY..." - THERE IS ONLY /gsd:execute-phase       ║
+║   THERE IS NO "I THINK IT'S DONE..." - THERE IS ONLY /gsd:verify-work       ║
+║                                                                              ║
+║   GSD OR NOTHING.                                                            ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## RESUME INSTRUCTIONS
+
+When starting a new session on this project:
+
 ```bash
-npx get-shit-done-cc --claude --global
+# STEP 1: ALWAYS START HERE
+/gsd:progress
+
+# STEP 2: GSD will tell you what to do next
+# Follow its instructions EXACTLY
 ```
 
-### claude-mem (Session Memory)
-```
-/plugin marketplace add thedotmack/claude-mem
-/plugin install claude-mem
-```
-Then restart Claude Code. Web viewer at `http://localhost:37777`
+**DO NOT:**
+- Skip `/gsd:progress`
+- Write code without GSD orchestration
+- Mark things complete without `/gsd:verify-work`
+- "Just quickly" do anything outside GSD
 
-### NotebookLM MCP
-```bash
-pip install notebooklm-mcp-server
-claude mcp add --scope user notebooklm-mcp notebooklm-mcp
-notebooklm-mcp-auth  # Authenticate with Google
-```
-
-### Other Plugins
-Most other plugins are auto-installed via the Claude Code marketplace or are already configured in `.claude/settings.json`.
+**DO:**
+- Follow GSD's routing
+- Use GSD commands for EVERYTHING
+- Trust the GSD workflow
+- Let GSD manage state and verification
 
 ---
 
-## Key Principles
-
-### Execute, Don't Document
-Do the work, don't just explain how to do it.
-
-### Modular Architecture
-Features go in `modules/{feature}/` with clear boundaries.
-
-### Verify Your Work
-Prove changes with actual output, not assumptions.
-
-### Self-Annealing Loop
-When something breaks: Fix it → Update the tool → Test it → Update the directive → System is now stronger.
-
----
-
-## What You Get
-
-| Without Starter Kit | With Starter Kit |
-|--------------------|------------------|
-| Configure everything from scratch | Pre-configured and ready |
-| Inconsistent AI-generated code | GSD workflow ensures reliability |
-| Reinvent architecture patterns | Proven 3-layer architecture |
-| Inconsistent code styles | Consistent standards everywhere |
-| Manual plugin installation | 16+ plugins pre-installed |
-| Generic AI assistance | 54+ specialized domain experts |
-| Learn security best practices | Security rules built-in |
-| Figure out project structure | Production-ready templates |
-
----
-
-## File Structure
-
-```
-USE THIS BEFORE ANY PROJECT/
-├── agents/                 # 54+ specialized agent definitions
-│   ├── (37 general agents)
-│   ├── homio-os/          # 8 domain-specific agents
-│   └── everything-claude/ # 9 hackathon-winning agents
-├── commands/              # Custom slash commands (16 commands)
-├── skills/                # Workflow definitions (12 skill sets)
-├── hooks/                 # Claude Code hooks
-├── rules/                 # Coding rules and standards
-├── mcp-configs/           # MCP server configurations
-├── contexts/              # Context files
-├── scripts/               # Utility scripts
-├── examples/              # Example configurations
-├── tests/                 # Test files
-├── plugins/               # Plugin configurations
-├── templates/
-│   ├── README.md          # Template documentation
-│   └── CLAUDE.md          # Project template to copy
-├── settings.json          # Global settings and permissions
-├── .claude/               # Claude Code configuration
-│   ├── settings.json      # Plugin configuration
-│   ├── commands/gsd/      # GSD workflow commands
-│   └── get-shit-done/     # GSD core system
-└── CLAUDE.md              # This file
-```
-
----
-
-## Next Steps
-
-1. Run `/gsd:new-project` to start with structured context gathering
-2. Or start a new project manually in a fresh directory
-3. Copy the template: `cp templates/CLAUDE.md /path/to/your/project/`
-4. Use `/gsd:plan-phase` and `/gsd:execute-phase` for systematic development
-5. Reference specialized agents and plugins as needed
-
----
-
-**Built for developers who want to ship faster with AI assistance that actually understands their domain.**
-
----
-
-## Community
-
-- **GSD Discord:** https://discord.gg/5JJgD5svVS
+*This project is GSD-first. Always. Forever. No exceptions.*
