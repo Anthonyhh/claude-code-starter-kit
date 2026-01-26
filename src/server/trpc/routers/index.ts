@@ -5,6 +5,8 @@
 import { router } from '../trpc';
 import { auditRouter } from './audit';
 import { authRouter } from './auth';
+import { complianceRouter } from './compliance';
+import { kycRouter } from './kyc';
 import { sessionRouter } from './session';
 
 /**
@@ -14,6 +16,8 @@ import { sessionRouter } from './session';
 export const appRouter = router({
   audit: auditRouter,
   auth: authRouter,
+  compliance: complianceRouter,
+  kyc: kycRouter,
   session: sessionRouter,
 });
 
