@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2025-01-25)
 ## Current Position
 
 Phase: 1 of 4 (Foundation)
-Plan: 7 of 11 in current phase (01-01 through 01-08 complete, skipped 01-07)
+Plan: 8 of 11 in current phase (01-01 through 01-08 complete)
 Status: In progress
-Last activity: 2026-01-26 - Completed 01-08-PLAN.md (Sanctions and PEP Screening)
+Last activity: 2026-01-26 - Completed 01-07-PLAN.md (KYC Document Upload)
 
-Progress: [███████░░░] 64%
+Progress: [████████░░] 73%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 10 min
-- Total execution time: 1.2 hours
+- Total execution time: 1.4 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 7 | 69 min | 10 min |
+| 01-foundation | 8 | 83 min | 10 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (12 min), 01-05 (15 min), 01-06 (5 min), 01-08 (10 min)
+- Last 5 plans: 01-05 (15 min), 01-06 (5 min), 01-08 (10 min), 01-07 (14 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -62,6 +62,9 @@ Recent decisions affecting current work:
 - Session expiry 7 days: Default refresh token lifetime (01-05)
 - Email enumeration protection: Always return success on password reset request (01-06)
 - Password reset rate limiting: 3 requests per hour per IP/email (01-06)
+- Presigned URL upload for KYC documents: Direct to Supabase storage with signed URLs (01-07)
+- Laplacian variance for blur detection: Sharp-based image quality validation (01-07)
+- Weighted quality scoring: Blur (2.0x) and dimensions (1.5x) weighted higher (01-07)
 - OpenSanctions for sanctions/PEP screening: Free tier for dev, graceful degradation when unavailable (01-08)
 - 70% confidence threshold for confirmed matches: Below flagged as potential for manual review (01-08)
 
@@ -78,6 +81,7 @@ None yet.
 - User needs to set up Supabase project and configure .env file
 - User needs to set up Upstash Redis for production rate limiting (optional for dev)
 - User needs to set up OpenSanctions API key for production screening (optional for dev)
+- User needs to create kyc-documents storage bucket in Supabase
 
 **Phase 3 Readiness:**
 - Saudi regulatory stance on crypto payments needs clarification (SAMA restrictions)
@@ -86,10 +90,16 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: Completed 01-08-PLAN.md (Sanctions and PEP Screening)
+Stopped at: Completed 01-07-PLAN.md (KYC Document Upload)
 Resume file: None
 
 ## Recently Completed
+
+### Plan 01-07: KYC Document Upload
+- **Duration:** 14 min
+- **Commits:** 60d0fd3, 83cd33f, 3ef4383
+- **Key files:** src/lib/kyc/, src/server/trpc/routers/kyc.ts, src/app/(dashboard)/kyc/
+- **Summary:** .planning/phases/01-foundation/01-07-SUMMARY.md
 
 ### Plan 01-08: Sanctions and PEP Screening
 - **Duration:** 10 min
@@ -126,3 +136,9 @@ Resume file: None
 - **Commits:** e8ef0a5, 833c45e, c82aeed
 - **Key files:** src/lib/security/, src/middleware.ts, next.config.ts
 - **Summary:** .planning/phases/01-foundation/01-04-SUMMARY.md
+
+### Plan 01-01: Database Schema and Infrastructure Setup
+- **Duration:** 10 min
+- **Commits:** ebcbdb5, d2a8495, 0fa578a
+- **Key files:** prisma/schema.prisma, supabase/migrations/, src/lib/supabase/
+- **Summary:** .planning/phases/01-foundation/01-01-SUMMARY.md
