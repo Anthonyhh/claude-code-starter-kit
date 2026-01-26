@@ -163,14 +163,14 @@ export async function screenSanctions(
   const checkedAt = new Date().toISOString();
   const listsChecked: SanctionsList[] = ['OFAC', 'UN', 'EU', 'SAMA'];
 
-  const fullConfig: ScreeningConfig = {
+  const apiKey = config.apiKey ?? process.env.OPENSANCTIONS_API_KEY;
+  const fullConfig = {
     ...DEFAULT_SCREENING_CONFIG,
     ...config,
-    apiKey: config.apiKey ?? process.env.OPENSANCTIONS_API_KEY,
   };
 
   // If no API key and fallback is disabled, return error
-  if (!fullConfig.apiKey && !fullConfig.enableFallback) {
+  if (!apiKey && !fullConfig.enableFallback) {
     return {
       screeningId,
       status: 'error',
@@ -182,7 +182,7 @@ export async function screenSanctions(
   }
 
   // If no API key but fallback is enabled, return pending for manual review
-  if (!fullConfig.apiKey) {
+  if (!apiKey) {
     console.warn('[Sanctions] No API key configured, returning pending for manual review');
     return {
       screeningId,
@@ -202,7 +202,7 @@ export async function screenSanctions(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `ApiKey ${fullConfig.apiKey}`,
+        Authorization: `ApiKey ${apiKey}`,
       },
       body: JSON.stringify({
         queries: { q1: query },
@@ -332,14 +332,14 @@ export async function batchScreenSanctions(
   const checkedAt = new Date().toISOString();
   const listsChecked: SanctionsList[] = ['OFAC', 'UN', 'EU', 'SAMA'];
 
-  const fullConfig: ScreeningConfig = {
+  const apiKey = config.apiKey ?? process.env.OPENSANCTIONS_API_KEY;
+  const fullConfig = {
     ...DEFAULT_SCREENING_CONFIG,
     ...config,
-    apiKey: config.apiKey ?? process.env.OPENSANCTIONS_API_KEY,
   };
 
   // If no API key, return pending for all
-  if (!fullConfig.apiKey) {
+  if (!apiKey) {
     return inputs.map((_, index) => ({
       screeningId: `${screeningId}-${index}`,
       status: 'pending' as ScreeningStatus,
@@ -361,7 +361,7 @@ export async function batchScreenSanctions(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `ApiKey ${fullConfig.apiKey}`,
+        Authorization: `ApiKey ${apiKey}`,
       },
       body: JSON.stringify({ queries }),
       signal: AbortSignal.timeout(fullConfig.timeout),
