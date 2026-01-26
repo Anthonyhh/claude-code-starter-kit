@@ -16,7 +16,6 @@ import type {
   QualityValidationResult,
   QualityCheck,
   ImageMetadata,
-  QualityThresholds,
 } from './types';
 import {
   IDENTITY_DOCUMENT_THRESHOLDS,
@@ -118,11 +117,7 @@ export async function validateDocumentQuality(
       suggestions.push('Ensure the document is clearly visible against the background');
     }
 
-    // Calculate overall score
-    const passedChecks = checks.filter((c) => c.passed).length;
-    const score = Math.round((passedChecks / checks.length) * 100);
-
-    // Weight important checks more heavily
+    // Weight important checks more heavily for final score
     const weightedScore = calculateWeightedScore(checks);
 
     return {
@@ -175,28 +170,30 @@ export async function checkImageBlur(buffer: Buffer): Promise<number> {
     const n = pixels.length;
 
     for (let i = 0; i < n; i++) {
-      sum += pixels[i];
-      sumSq += pixels[i] * pixels[i];
+      const pixel = pixels[i] ?? 0;
+      sum += pixel;
+      sumSq += pixel * pixel;
     }
-
-    const mean = sum / n;
-    const variance = sumSq / n - mean * mean;
 
     // Apply edge detection (difference between adjacent pixels)
     let edgeSum = 0;
-    const width = grayscale.info.width;
-    const height = grayscale.info.height;
+    const width = grayscale.info.width ?? 0;
+    const height = grayscale.info.height ?? 0;
+
+    if (width < 3 || height < 3) {
+      return 50; // Return mid-range value for very small images
+    }
 
     for (let y = 1; y < height - 1; y++) {
       for (let x = 1; x < width - 1; x++) {
         const idx = y * width + x;
         // Simplified Laplacian kernel
         const laplacian =
-          4 * pixels[idx] -
-          pixels[idx - 1] -
-          pixels[idx + 1] -
-          pixels[idx - width] -
-          pixels[idx + width];
+          4 * (pixels[idx] ?? 0) -
+          (pixels[idx - 1] ?? 0) -
+          (pixels[idx + 1] ?? 0) -
+          (pixels[idx - width] ?? 0) -
+          (pixels[idx + width] ?? 0);
         edgeSum += laplacian * laplacian;
       }
     }
@@ -245,10 +242,11 @@ async function analyzeBrightness(
   const stats = await image.grayscale().stats();
 
   // Mean brightness from first channel (grayscale)
-  const mean = stats.channels[0].mean;
+  const channel = stats.channels[0];
+  const mean = channel?.mean ?? 128;
 
   // Contrast is approximated by standard deviation normalized by mean
-  const std = stats.channels[0].stdev;
+  const std = channel?.stdev ?? 0;
   const contrast = mean > 0 ? std / mean : 0;
 
   return { mean, contrast };

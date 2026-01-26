@@ -53,6 +53,12 @@ export default function DashboardLayout({
                 Dashboard
               </a>
               <a
+                href="/kyc/status"
+                className="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+              >
+                KYC
+              </a>
+              <a
                 href="/dashboard/settings/sessions"
                 className="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
               >
