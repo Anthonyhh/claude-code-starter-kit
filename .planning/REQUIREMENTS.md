@@ -1,0 +1,193 @@
+# Requirements: DICPOS
+
+**Defined:** 2025-01-25
+**Core Value:** Investors can go from discovery to funded position without ever talking to a human.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Authentication
+
+- [ ] **AUTH-01**: User can register with email or phone number
+- [ ] **AUTH-02**: User receives OTP verification within 30 seconds
+- [ ] **AUTH-03**: User password checked against breach database (HaveIBeenPwned)
+- [ ] **AUTH-04**: User must set up MFA (TOTP or SMS fallback) after registration
+- [ ] **AUTH-05**: User can log in with email/phone + password + MFA
+- [ ] **AUTH-06**: User session persists with 15-min access token + 7-day refresh token
+- [ ] **AUTH-07**: User can view active sessions with device/location info
+- [ ] **AUTH-08**: User can revoke any active session
+- [ ] **AUTH-09**: Failed login attempts rate-limited (5 per 15 min, then lockout)
+- [ ] **AUTH-10**: User can reset password via email link
+
+### KYC/AML Compliance
+
+- [ ] **KYC-01**: User can upload identity document (passport, national ID, driver's license)
+- [ ] **KYC-02**: System validates document quality (blur, lighting, crop)
+- [ ] **KYC-03**: User can upload proof of address (utility bill, bank statement)
+- [ ] **KYC-04**: Admin can review KYC submissions in queue
+- [ ] **KYC-05**: Admin can approve, reject, or request additional documents
+- [ ] **KYC-06**: User receives notification on KYC status change
+- [ ] **KYC-07**: System screens user against sanctions lists (OFAC, UN, EU, Saudi)
+- [ ] **KYC-08**: System screens user against PEP database
+- [ ] **KYC-09**: User can attest accredited investor status (income/net worth)
+- [ ] **KYC-10**: KYC approval expires after 12 months, requires re-verification
+- [ ] **KYC-11**: Rejected users can resubmit with corrected documents
+
+### Investment Clubs & Deals
+
+- [ ] **DEAL-01**: User can browse available investment clubs with filters (sector, minimum, status)
+- [ ] **DEAL-02**: User can view club details (description, fee structure, track record)
+- [ ] **DEAL-03**: User can browse deals within a club
+- [ ] **DEAL-04**: User can view deal details (thesis, terms, risks, documents)
+- [ ] **DEAL-05**: User can access deal data room with supporting documents
+- [ ] **DEAL-06**: User can see deal funding progress (amount raised / target)
+- [ ] **DEAL-07**: Only KYC-approved users can view full deal details
+- [ ] **DEAL-08**: Admin can create, edit, and close deals
+- [ ] **DEAL-09**: Admin can set deal status (draft, open, closing, closed, funded)
+- [ ] **DEAL-10**: Platform supports hybrid model (pooled funds + deal-by-deal)
+
+### Digital Contracts
+
+- [ ] **CONT-01**: System generates personalized subscription agreement from template
+- [ ] **CONT-02**: Admin can manage contract templates with version control
+- [ ] **CONT-03**: User can view contract in-app with scroll tracking
+- [ ] **CONT-04**: User can sign contract via DocuSign (draw or type signature)
+- [ ] **CONT-05**: System requires MFA verification before signature
+- [ ] **CONT-06**: System captures IP, timestamp, user agent on signature
+- [ ] **CONT-07**: Club manager receives notification when investor signs
+- [ ] **CONT-08**: Club manager can countersign via DocuSign
+- [ ] **CONT-09**: Executed contract distributed to both parties
+- [ ] **CONT-10**: All signed contracts stored in secure document vault
+- [ ] **CONT-11**: User can download any signed contract from vault
+
+### Payments
+
+- [ ] **PAY-01**: System generates unique payment reference per investment
+- [ ] **PAY-02**: User can view wire transfer instructions (bank, account, SWIFT, reference)
+- [ ] **PAY-03**: User can download payment instructions as PDF
+- [ ] **PAY-04**: User can pay via credit/debit card (Stripe)
+- [ ] **PAY-05**: User can pay via crypto (USDT, USDC stablecoins)
+- [ ] **PAY-06**: System tracks payment deadline per investment
+- [ ] **PAY-07**: System auto-matches payments by reference code
+- [ ] **PAY-08**: Admin can manually reconcile unmatched payments
+- [ ] **PAY-09**: System updates investment status to "Funded" on payment match
+- [ ] **PAY-10**: User receives notification on payment confirmation
+- [ ] **PAY-11**: Multi-currency support (SAR, USD, EUR, GBP, crypto)
+
+### Distributions
+
+- [ ] **DIST-01**: Admin can calculate distribution amounts manually
+- [ ] **DIST-02**: Admin can trigger distribution to investors
+- [ ] **DIST-03**: User can view distribution history in portfolio
+- [ ] **DIST-04**: User can opt to reinvest distributions automatically
+- [ ] **DIST-05**: System tracks distribution status (pending, processing, complete)
+
+### Investor Dashboard
+
+- [ ] **DASH-01**: User can view portfolio overview (total invested, positions count)
+- [ ] **DASH-02**: User can see list of active investments with amounts and status
+- [ ] **DASH-03**: User can view investment timeline (intent → contract → funded → active)
+- [ ] **DASH-04**: User can access document repository (contracts, receipts)
+- [ ] **DASH-05**: User can view full transaction history
+- [ ] **DASH-06**: User can filter and search transactions
+- [ ] **DASH-07**: User can update profile and communication preferences
+- [ ] **DASH-08**: User can change password with current password verification
+
+### Admin Console
+
+- [ ] **ADMIN-01**: Admin can view KYC review queue with pending submissions
+- [ ] **ADMIN-02**: Admin can view all investor details and documents
+- [ ] **ADMIN-03**: Admin can create, edit, and manage deals
+- [ ] **ADMIN-04**: Admin can view all investments for each deal
+- [ ] **ADMIN-05**: Admin can access payment reconciliation dashboard
+- [ ] **ADMIN-06**: Admin can match or reject unmatched payments
+- [ ] **ADMIN-07**: Admin can view immutable audit log of all actions
+- [ ] **ADMIN-08**: Admin can search audit log by user, action, date range
+- [ ] **ADMIN-09**: Admin can export audit log to CSV
+- [ ] **ADMIN-10**: Role-based access control (admin vs club manager)
+
+### Compliance & Security
+
+- [ ] **SEC-01**: All user actions logged in immutable audit trail
+- [ ] **SEC-02**: Audit log captures who, what, when, from where
+- [ ] **SEC-03**: Admin can generate compliance reports (CSV/PDF)
+- [ ] **SEC-04**: All sensitive data encrypted at rest (AES-256)
+- [ ] **SEC-05**: All connections use TLS 1.3
+- [ ] **SEC-06**: PDPL compliance for Saudi investor data (residency)
+- [ ] **SEC-07**: GDPR compliance for EU investor data (consent, access rights)
+- [ ] **SEC-08**: Data retention policy enforced (10 years for financial records)
+- [ ] **SEC-09**: API rate limiting on all endpoints
+- [ ] **SEC-10**: Input validation on all user inputs (Zod schemas)
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Tokenization
+
+- **TOKEN-01**: Security token issuance via ERC-1400 smart contracts
+- **TOKEN-02**: Wallet whitelisting for KYC'd investor addresses
+- **TOKEN-03**: Token minting on investment confirmation
+- **TOKEN-04**: Token balance display in portfolio
+- **TOKEN-05**: Transfer restrictions enforced on-chain
+
+### Secondary Market
+
+- **TRADE-01**: Investor-to-investor transfer requests
+- **TRADE-02**: Order book with buy/sell orders
+- **TRADE-03**: FIFO order matching engine
+- **TRADE-04**: Trade settlement with compliance checks
+- **TRADE-05**: Market data (prices, volume, history)
+
+### Advanced Features
+
+- **ADV-01**: Automated KYC via provider API (Sumsub/Persona)
+- **ADV-02**: Liveness detection + biometric face match
+- **ADV-03**: Automated distribution calculations
+- **ADV-04**: Arabic language support (RTL UI)
+- **ADV-05**: Multi-tenant architecture (multiple clubs)
+- **ADV-06**: White-label customization per club
+- **ADV-07**: AI-powered contract review
+- **ADV-08**: Perpetual KYC (event-triggered updates)
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Mobile native apps (iOS/Android) | Web-first, responsive design for mobile browsers. Native apps in v2+ |
+| Real-time chat / messaging | Not core to investment flow, adds complexity |
+| Investment advice / recommendations | Regulatory complexity, liability concerns |
+| Custody of investor funds | Third-party custody or self-custody only |
+| Building own KYC verification engine | Use established vendors (Sumsub/Persona) for reliability |
+| Fractional ownership | Adds complexity, not needed for club model |
+| 24/7 trading | Complex infrastructure, limited demand |
+| Tax form generation (K-1, 1099) | Manual for v1, automated in v2+ |
+| Video/live verification calls | Manual KYC review sufficient for v1 |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| AUTH-01 to AUTH-10 | Phase 1 | Pending |
+| KYC-01 to KYC-11 | Phase 1 | Pending |
+| DEAL-01 to DEAL-10 | Phase 2 | Pending |
+| CONT-01 to CONT-11 | Phase 2 | Pending |
+| PAY-01 to PAY-11 | Phase 3 | Pending |
+| DIST-01 to DIST-05 | Phase 3 | Pending |
+| DASH-01 to DASH-08 | Phase 4 | Pending |
+| ADMIN-01 to ADMIN-10 | Phase 4 | Pending |
+| SEC-01 to SEC-10 | Phase 1 | Pending |
+
+**Coverage:**
+- v1 requirements: 77 total
+- Mapped to phases: 77
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2025-01-25*
+*Last updated: 2025-01-25 after initial definition*
