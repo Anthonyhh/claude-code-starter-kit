@@ -22,3 +22,24 @@ todos/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Dependencies
+node_modules
+
+# Next.js
+.next/
+out/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Debug
+npm-debug.log*
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
