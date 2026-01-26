@@ -26,6 +26,11 @@ import {
   REQUIRED_ACKNOWLEDGMENTS,
   type AttestationSubmission,
 } from '@/lib/kyc/attestation';
+import {
+  checkKYCExpiry,
+  hasValidKYC,
+  type KYCExpiryStatus,
+} from '@/lib/kyc/expiry';
 import { auditLog, AuditAction, EntityType } from '@/lib/audit';
 
 /**
@@ -478,6 +483,100 @@ export const kycRouter = router({
       documentType: submission.document_type,
       expiresAt: new Date(submission.expires_at!),
       approvedAt: submission.reviewed_at ? new Date(submission.reviewed_at) : null,
+    };
+  }),
+
+  // =========================================================================
+  // KYC EXPIRY PROCEDURES (KYC-10)
+  // =========================================================================
+
+  /**
+   * Get KYC expiry status for current user.
+   * Call this on login or when checking investment eligibility.
+   */
+  getExpiryStatus: protectedProcedure.query(async ({ ctx }) => {
+    const status = await checkKYCExpiry(ctx.user.id, ctx.tenantId);
+    return status as KYCExpiryStatus | null;
+  }),
+
+  /**
+   * Check if user has valid (non-expired) KYC.
+   * Quick check for investment eligibility.
+   */
+  hasValidKYC: protectedProcedure.query(async ({ ctx }) => {
+    return hasValidKYC(ctx.user.id, ctx.tenantId);
+  }),
+
+  /**
+   * Request KYC re-verification (for expiring/expired KYC).
+   * Redirects user to start a new KYC submission.
+   */
+  requestReverification: protectedProcedure.mutation(async ({ ctx }) => {
+    // Get current approved/expired submission
+    const { data: existing } = await ctx.adminSupabase
+      .from('kyc_submissions')
+      .select('id, status, expires_at')
+      .eq('user_id', ctx.user.id)
+      .eq('tenant_id', ctx.tenantId)
+      .in('status', ['approved', 'expired'])
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    // Check if there's already a pending re-verification
+    const { data: pending } = await ctx.adminSupabase
+      .from('kyc_submissions')
+      .select('id')
+      .eq('user_id', ctx.user.id)
+      .eq('tenant_id', ctx.tenantId)
+      .in('status', ['pending', 'under_review'])
+      .maybeSingle();
+
+    if (pending) {
+      // Already has a pending submission
+      return {
+        success: true,
+        submissionId: pending.id,
+        message: 'You already have a pending KYC verification',
+      };
+    }
+
+    // Create new submission for re-verification
+    const { data: newSubmission, error } = await ctx.adminSupabase
+      .from('kyc_submissions')
+      .insert({
+        user_id: ctx.user.id,
+        tenant_id: ctx.tenantId,
+        document_type: 'passport', // Will be updated during upload
+        status: 'pending',
+      })
+      .select('id')
+      .single();
+
+    if (error || !newSubmission) {
+      throw new TRPCError({
+        code: 'INTERNAL_SERVER_ERROR',
+        message: 'Failed to create re-verification request',
+      });
+    }
+
+    // Audit log
+    await auditLog({
+      tenantId: ctx.tenantId,
+      userId: ctx.user.id,
+      action: AuditAction.KYC_SUBMITTED,
+      entityType: EntityType.KYC,
+      entityId: newSubmission.id,
+      oldValues: existing ? { previous_submission_id: existing.id, previous_status: existing.status } : null,
+      newValues: { status: 'pending', reason: 'reverification' },
+      ipAddress: ctx.ipAddress,
+      userAgent: ctx.userAgent,
+    });
+
+    return {
+      success: true,
+      submissionId: newSubmission.id,
+      message: 'Re-verification request created. Please upload your documents.',
     };
   }),
 

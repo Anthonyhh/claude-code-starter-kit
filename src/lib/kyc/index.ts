@@ -28,3 +28,21 @@ export {
   type AttestationSubmission,
   type AttestationRecord,
 } from './attestation';
+export {
+  KYC_VALIDITY_MONTHS,
+  EXPIRY_WARNING_DAYS,
+  WARNING_INTERVAL_DAYS,
+  MAX_WARNINGS,
+  isKYCValid,
+  daysUntilExpiry,
+  isInWarningPeriod,
+  calculateExpiryDate,
+  checkKYCExpiry,
+  hasValidKYC,
+  processKYCExpirations,
+  markForReverification,
+  generateWarningEmailContent,
+  generateExpirationEmailContent,
+  type KYCExpiryStatus,
+  type ExpiryCheckResult,
+} from './expiry';
