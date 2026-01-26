@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2025-01-25)
 ## Current Position
 
 Phase: 1 of 4 (Foundation)
-Plan: 8 of 11 in current phase (01-01 through 01-08 complete)
+Plan: 9 of 11 in current phase (01-01 through 01-09 complete)
 Status: In progress
-Last activity: 2026-01-26 - Completed 01-07-PLAN.md (KYC Document Upload)
+Last activity: 2026-01-26 - Completed 01-09-PLAN.md (Admin KYC Review Queue)
 
-Progress: [████████░░] 73%
+Progress: [█████████░] 82%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
+- Total plans completed: 9
 - Average duration: 10 min
-- Total execution time: 1.4 hours
+- Total execution time: 1.5 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 8 | 83 min | 10 min |
+| 01-foundation | 9 | 92 min | 10 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-05 (15 min), 01-06 (5 min), 01-08 (10 min), 01-07 (14 min)
+- Last 5 plans: 01-06 (5 min), 01-08 (10 min), 01-07 (14 min), 01-09 (9 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -67,6 +67,9 @@ Recent decisions affecting current work:
 - Weighted quality scoring: Blur (2.0x) and dimensions (1.5x) weighted higher (01-07)
 - OpenSanctions for sanctions/PEP screening: Free tier for dev, graceful degradation when unavailable (01-08)
 - 70% confidence threshold for confirmed matches: Below flagged as potential for manual review (01-08)
+- Resend v4 for email notifications: Node 18 compatible, graceful disabled mode for dev (01-09)
+- Signed URLs for admin document viewing: 1-hour expiry for secure access (01-09)
+- Activate user on KYC approval: User status changes to 'active' when approved (01-09)
 
 ### Pending Todos
 
@@ -82,6 +85,7 @@ None yet.
 - User needs to set up Upstash Redis for production rate limiting (optional for dev)
 - User needs to set up OpenSanctions API key for production screening (optional for dev)
 - User needs to create kyc-documents storage bucket in Supabase
+- User needs to set up Resend API key for production email notifications (optional for dev)
 
 **Phase 3 Readiness:**
 - Saudi regulatory stance on crypto payments needs clarification (SAMA restrictions)
@@ -90,10 +94,16 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-26
-Stopped at: Completed 01-07-PLAN.md (KYC Document Upload)
+Stopped at: Completed 01-09-PLAN.md (Admin KYC Review Queue)
 Resume file: None
 
 ## Recently Completed
+
+### Plan 01-09: Admin KYC Review Queue
+- **Duration:** 9 min
+- **Commits:** c10a618, d095e01, 65e2090
+- **Key files:** src/lib/notifications/, src/server/trpc/routers/admin.ts, src/app/(admin)/kyc-queue/
+- **Summary:** .planning/phases/01-foundation/01-09-SUMMARY.md
 
 ### Plan 01-07: KYC Document Upload
 - **Duration:** 14 min

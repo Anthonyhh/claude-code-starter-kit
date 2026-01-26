@@ -101,7 +101,7 @@ type CriteriaType = 'income' | 'net_worth' | 'professional';
 interface CriteriaDetails {
   incomeRange?: string;
   netWorthRange?: string;
-  yearsExperience?: number;
+  yearsExperience?: number | undefined;
   certifications?: string[];
   employer?: string;
 }
