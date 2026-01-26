@@ -9,30 +9,30 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Authentication
 
-- [ ] **AUTH-01**: User can register with email or phone number
-- [ ] **AUTH-02**: User receives OTP verification within 30 seconds
-- [ ] **AUTH-03**: User password checked against breach database (HaveIBeenPwned)
-- [ ] **AUTH-04**: User must set up MFA (TOTP or SMS fallback) after registration
-- [ ] **AUTH-05**: User can log in with email/phone + password + MFA
-- [ ] **AUTH-06**: User session persists with 15-min access token + 7-day refresh token
-- [ ] **AUTH-07**: User can view active sessions with device/location info
-- [ ] **AUTH-08**: User can revoke any active session
-- [ ] **AUTH-09**: Failed login attempts rate-limited (5 per 15 min, then lockout)
-- [ ] **AUTH-10**: User can reset password via email link
+- [x] **AUTH-01**: User can register with email or phone number
+- [x] **AUTH-02**: User receives OTP verification within 30 seconds
+- [x] **AUTH-03**: User password checked against breach database (HaveIBeenPwned)
+- [x] **AUTH-04**: User must set up MFA (TOTP or SMS fallback) after registration
+- [x] **AUTH-05**: User can log in with email/phone + password + MFA
+- [x] **AUTH-06**: User session persists with 15-min access token + 7-day refresh token
+- [x] **AUTH-07**: User can view active sessions with device/location info
+- [x] **AUTH-08**: User can revoke any active session
+- [x] **AUTH-09**: Failed login attempts rate-limited (5 per 15 min, then lockout)
+- [x] **AUTH-10**: User can reset password via email link
 
 ### KYC/AML Compliance
 
-- [ ] **KYC-01**: User can upload identity document (passport, national ID, driver's license)
-- [ ] **KYC-02**: System validates document quality (blur, lighting, crop)
-- [ ] **KYC-03**: User can upload proof of address (utility bill, bank statement)
-- [ ] **KYC-04**: Admin can review KYC submissions in queue
-- [ ] **KYC-05**: Admin can approve, reject, or request additional documents
-- [ ] **KYC-06**: User receives notification on KYC status change
-- [ ] **KYC-07**: System screens user against sanctions lists (OFAC, UN, EU, Saudi)
-- [ ] **KYC-08**: System screens user against PEP database
-- [ ] **KYC-09**: User can attest accredited investor status (income/net worth)
-- [ ] **KYC-10**: KYC approval expires after 12 months, requires re-verification
-- [ ] **KYC-11**: Rejected users can resubmit with corrected documents
+- [x] **KYC-01**: User can upload identity document (passport, national ID, driver's license)
+- [x] **KYC-02**: System validates document quality (blur, lighting, crop)
+- [x] **KYC-03**: User can upload proof of address (utility bill, bank statement)
+- [x] **KYC-04**: Admin can review KYC submissions in queue
+- [x] **KYC-05**: Admin can approve, reject, or request additional documents
+- [x] **KYC-06**: User receives notification on KYC status change
+- [x] **KYC-07**: System screens user against sanctions lists (OFAC, UN, EU, Saudi)
+- [x] **KYC-08**: System screens user against PEP database
+- [x] **KYC-09**: User can attest accredited investor status (income/net worth)
+- [x] **KYC-10**: KYC approval expires after 12 months, requires re-verification
+- [x] **KYC-11**: Rejected users can resubmit with corrected documents
 
 ### Investment Clubs & Deals
 
@@ -109,16 +109,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Compliance & Security
 
-- [ ] **SEC-01**: All user actions logged in immutable audit trail
-- [ ] **SEC-02**: Audit log captures who, what, when, from where
-- [ ] **SEC-03**: Admin can generate compliance reports (CSV/PDF)
-- [ ] **SEC-04**: All sensitive data encrypted at rest (AES-256)
-- [ ] **SEC-05**: All connections use TLS 1.3
-- [ ] **SEC-06**: PDPL compliance for Saudi investor data (residency)
-- [ ] **SEC-07**: GDPR compliance for EU investor data (consent, access rights)
-- [ ] **SEC-08**: Data retention policy enforced (10 years for financial records)
-- [ ] **SEC-09**: API rate limiting on all endpoints
-- [ ] **SEC-10**: Input validation on all user inputs (Zod schemas)
+- [x] **SEC-01**: All user actions logged in immutable audit trail
+- [x] **SEC-02**: Audit log captures who, what, when, from where
+- [x] **SEC-03**: Admin can generate compliance reports (CSV/PDF)
+- [x] **SEC-04**: All sensitive data encrypted at rest (AES-256)
+- [x] **SEC-05**: All connections use TLS 1.3
+- [x] **SEC-06**: PDPL compliance for Saudi investor data (residency)
+- [x] **SEC-07**: GDPR compliance for EU investor data (consent, access rights)
+- [x] **SEC-08**: Data retention policy enforced (10 years for financial records)
+- [x] **SEC-09**: API rate limiting on all endpoints
+- [x] **SEC-10**: Input validation on all user inputs (Zod schemas)
 
 ## v2 Requirements
 
@@ -173,37 +173,37 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1: Foundation | Pending |
-| AUTH-02 | Phase 1: Foundation | Pending |
-| AUTH-03 | Phase 1: Foundation | Pending |
-| AUTH-04 | Phase 1: Foundation | Pending |
-| AUTH-05 | Phase 1: Foundation | Pending |
-| AUTH-06 | Phase 1: Foundation | Pending |
-| AUTH-07 | Phase 1: Foundation | Pending |
-| AUTH-08 | Phase 1: Foundation | Pending |
-| AUTH-09 | Phase 1: Foundation | Pending |
-| AUTH-10 | Phase 1: Foundation | Pending |
-| KYC-01 | Phase 1: Foundation | Pending |
-| KYC-02 | Phase 1: Foundation | Pending |
-| KYC-03 | Phase 1: Foundation | Pending |
-| KYC-04 | Phase 1: Foundation | Pending |
-| KYC-05 | Phase 1: Foundation | Pending |
-| KYC-06 | Phase 1: Foundation | Pending |
-| KYC-07 | Phase 1: Foundation | Pending |
-| KYC-08 | Phase 1: Foundation | Pending |
-| KYC-09 | Phase 1: Foundation | Pending |
-| KYC-10 | Phase 1: Foundation | Pending |
-| KYC-11 | Phase 1: Foundation | Pending |
-| SEC-01 | Phase 1: Foundation | Pending |
-| SEC-02 | Phase 1: Foundation | Pending |
-| SEC-03 | Phase 1: Foundation | Pending |
-| SEC-04 | Phase 1: Foundation | Pending |
-| SEC-05 | Phase 1: Foundation | Pending |
-| SEC-06 | Phase 1: Foundation | Pending |
-| SEC-07 | Phase 1: Foundation | Pending |
-| SEC-08 | Phase 1: Foundation | Pending |
-| SEC-09 | Phase 1: Foundation | Pending |
-| SEC-10 | Phase 1: Foundation | Pending |
+| AUTH-01 | Phase 1: Foundation | Complete |
+| AUTH-02 | Phase 1: Foundation | Complete |
+| AUTH-03 | Phase 1: Foundation | Complete |
+| AUTH-04 | Phase 1: Foundation | Complete |
+| AUTH-05 | Phase 1: Foundation | Complete |
+| AUTH-06 | Phase 1: Foundation | Complete |
+| AUTH-07 | Phase 1: Foundation | Complete |
+| AUTH-08 | Phase 1: Foundation | Complete |
+| AUTH-09 | Phase 1: Foundation | Complete |
+| AUTH-10 | Phase 1: Foundation | Complete |
+| KYC-01 | Phase 1: Foundation | Complete |
+| KYC-02 | Phase 1: Foundation | Complete |
+| KYC-03 | Phase 1: Foundation | Complete |
+| KYC-04 | Phase 1: Foundation | Complete |
+| KYC-05 | Phase 1: Foundation | Complete |
+| KYC-06 | Phase 1: Foundation | Complete |
+| KYC-07 | Phase 1: Foundation | Complete |
+| KYC-08 | Phase 1: Foundation | Complete |
+| KYC-09 | Phase 1: Foundation | Complete |
+| KYC-10 | Phase 1: Foundation | Complete |
+| KYC-11 | Phase 1: Foundation | Complete |
+| SEC-01 | Phase 1: Foundation | Complete |
+| SEC-02 | Phase 1: Foundation | Complete |
+| SEC-03 | Phase 1: Foundation | Complete |
+| SEC-04 | Phase 1: Foundation | Complete |
+| SEC-05 | Phase 1: Foundation | Complete |
+| SEC-06 | Phase 1: Foundation | Complete |
+| SEC-07 | Phase 1: Foundation | Complete |
+| SEC-08 | Phase 1: Foundation | Complete |
+| SEC-09 | Phase 1: Foundation | Complete |
+| SEC-10 | Phase 1: Foundation | Complete |
 | DEAL-01 | Phase 2: Investment Operations | Pending |
 | DEAL-02 | Phase 2: Investment Operations | Pending |
 | DEAL-03 | Phase 2: Investment Operations | Pending |
@@ -267,4 +267,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2025-01-25*
-*Last updated: 2026-01-25 after roadmap creation*
+*Last updated: 2026-01-26 after Phase 1 completion*
