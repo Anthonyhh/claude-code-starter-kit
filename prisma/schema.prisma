@@ -1,0 +1,280 @@
+// Prisma schema for Ali's Investment Platform
+// Multi-tenant architecture with RLS support
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum UserRole {
+  investor
+  admin
+  club_manager
+}
+
+enum UserStatus {
+  pending_verification
+  active
+  suspended
+}
+
+enum TenantStatus {
+  active
+  suspended
+  archived
+}
+
+enum KYCStatus {
+  pending
+  under_review
+  approved
+  rejected
+  expired
+}
+
+enum DocumentType {
+  passport
+  national_id
+  drivers_license
+}
+
+enum CheckStatus {
+  pending
+  passed
+  failed
+  not_applicable
+}
+
+enum AuditAction {
+  user_registered
+  user_logged_in
+  user_logged_out
+  user_updated
+  user_suspended
+  user_reactivated
+  kyc_submitted
+  kyc_under_review
+  kyc_approved
+  kyc_rejected
+  kyc_expired
+  session_created
+  session_revoked
+  password_changed
+  password_reset_requested
+  password_reset_completed
+  mfa_enabled
+  mfa_disabled
+  profile_updated
+}
+
+enum EntityType {
+  user
+  kyc
+  session
+  profile
+  tenant
+}
+
+// ============================================================================
+// CORE MODELS
+// ============================================================================
+
+/// Investment clubs - the top-level tenant entity
+model Tenant {
+  id        String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String
+  slug      String       @unique
+  status    TenantStatus @default(active)
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  // Relations
+  users          User[]
+  kycSubmissions KYCSubmission[]
+  auditLogs      AuditLog[]
+  sessions       Session[]
+
+  @@index([slug])
+  @@index([status])
+  @@map("tenants")
+}
+
+/// Users - extends Supabase auth.users
+/// The id should match auth.users.id for Supabase integration
+model User {
+  id        String     @id @db.Uuid
+  tenantId  String     @map("tenant_id") @db.Uuid
+  email     String
+  phone     String?
+  role      UserRole   @default(investor)
+  status    UserStatus @default(pending_verification)
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+  deletedAt DateTime?  @map("deleted_at")
+
+  // Relations
+  tenant         Tenant          @relation(fields: [tenantId], references: [id])
+  profile        Profile?
+  kycSubmissions KYCSubmission[]
+  auditLogs      AuditLog[]
+  sessions       Session[]
+  reviewedKYC    KYCSubmission[] @relation("KYCReviewer")
+
+  @@unique([email, tenantId])
+  @@index([tenantId, createdAt])
+  @@index([email])
+  @@index([status])
+  @@index([tenantId, status])
+  @@map("users")
+}
+
+/// User profile information for KYC
+model Profile {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String    @unique @map("user_id") @db.Uuid
+  firstName    String?   @map("first_name")
+  lastName     String?   @map("last_name")
+  dateOfBirth  DateTime? @map("date_of_birth") @db.Date
+  nationality  String?
+  addressLine1 String?   @map("address_line_1")
+  addressLine2 String?   @map("address_line_2")
+  city         String?
+  state        String?
+  postalCode   String?   @map("postal_code")
+  country      String?
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("profiles")
+}
+
+// ============================================================================
+// KYC MODELS
+// ============================================================================
+
+/// KYC document submissions for investor verification
+model KYCSubmission {
+  id                            String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId                        String       @map("user_id") @db.Uuid
+  tenantId                      String       @map("tenant_id") @db.Uuid
+  status                        KYCStatus    @default(pending)
+  documentType                  DocumentType @map("document_type")
+  documentUrl                   String?      @map("document_url")
+  documentQualityScore          Float?       @map("document_quality_score")
+  proofOfAddressUrl             String?      @map("proof_of_address_url")
+  proofOfAddressQuality         Float?       @map("proof_of_address_quality")
+  accreditedInvestorAttestation Boolean      @default(false) @map("accredited_investor_attestation")
+
+  // Compliance checks
+  sanctionsCheckStatus CheckStatus @default(pending) @map("sanctions_check_status")
+  sanctionsCheckDate   DateTime?   @map("sanctions_check_date")
+  pepCheckStatus       CheckStatus @default(pending) @map("pep_check_status")
+  pepCheckDate         DateTime?   @map("pep_check_date")
+
+  // Review information
+  reviewerId      String?   @map("reviewer_id") @db.Uuid
+  reviewedAt      DateTime? @map("reviewed_at")
+  rejectionReason String?   @map("rejection_reason")
+
+  // Expiration (12 months from approval for Saudi CMA compliance)
+  expiresAt DateTime? @map("expires_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+  reviewer User?  @relation("KYCReviewer", fields: [reviewerId], references: [id])
+
+  @@index([tenantId, createdAt])
+  @@index([userId, tenantId])
+  @@index([status])
+  @@index([tenantId, status])
+  @@map("kyc_submissions")
+}
+
+// ============================================================================
+// AUDIT & SECURITY MODELS
+// ============================================================================
+
+/// Immutable audit log for compliance and security
+model AuditLog {
+  id         String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId   String      @map("tenant_id") @db.Uuid
+  userId     String?     @map("user_id") @db.Uuid
+  action     AuditAction
+  entityType EntityType  @map("entity_type")
+  entityId   String      @map("entity_id") @db.Uuid
+  oldValues  Json?       @map("old_values")
+  newValues  Json?       @map("new_values")
+  ipAddress  String?     @map("ip_address")
+  userAgent  String?     @map("user_agent")
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  user   User?  @relation(fields: [userId], references: [id])
+
+  @@index([tenantId, createdAt])
+  @@index([userId])
+  @@index([entityType, entityId])
+  @@index([action])
+  @@map("audit_logs")
+}
+
+/// User session management for security
+model Session {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  tenantId          String    @map("tenant_id") @db.Uuid
+  deviceFingerprint String?   @map("device_fingerprint")
+  ipAddress         String?   @map("ip_address")
+  userAgent         String?   @map("user_agent")
+  locationCity      String?   @map("location_city")
+  locationCountry   String?   @map("location_country")
+  lastActiveAt      DateTime  @default(now()) @map("last_active_at")
+  expiresAt         DateTime  @map("expires_at")
+  revokedAt         DateTime? @map("revoked_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, createdAt])
+  @@index([userId, tenantId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+/// Track failed login attempts for rate limiting
+model FailedLoginAttempt {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  emailOrPhone String    @map("email_or_phone")
+  ipAddress    String    @map("ip_address")
+  attemptCount Int       @default(1) @map("attempt_count")
+  lockedUntil  DateTime? @map("locked_until")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@unique([emailOrPhone, ipAddress])
+  @@index([emailOrPhone])
+  @@index([ipAddress])
+  @@index([lockedUntil])
+  @@map("failed_login_attempts")
+}
