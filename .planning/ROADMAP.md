@@ -64,10 +64,21 @@ Plans:
   6. Club manager receives notification when investor signs, can countersign via DocuSign, and executed contract distributed to both parties
   7. Admin can create/edit deals, manage contract templates with version control, and set deal status (draft/open/closing/closed/funded)
   8. All signed contracts stored in secure document vault with hash verification, and user can download any signed contract
-**Plans**: TBD
+**Plans**: 12 plans
 
 Plans:
-- [ ] TBD during phase planning
+- [ ] 02-01: Database schema extensions for clubs, deals, documents, contracts (Wave 1)
+- [ ] 02-02: DocuSign SDK integration with JWT authentication (Wave 1)
+- [ ] 02-03: PDF watermarking and contract template utilities (Wave 1)
+- [ ] 02-04: KYC gate middleware and clubs tRPC router (Wave 2)
+- [ ] 02-05: Deals and watchlist tRPC routers (Wave 2)
+- [ ] 02-06: Data room router with watermarked document access (Wave 2)
+- [ ] 02-07: Deal browsing UI with card grid and filters (Wave 3)
+- [ ] 02-08: Contract template management and generation (Wave 3)
+- [ ] 02-09: Contract signing flow with scroll tracking and MFA (Wave 4)
+- [ ] 02-10: DocuSign webhooks and countersignature flow (Wave 4)
+- [ ] 02-11: Admin deal management with wizard (Wave 5)
+- [ ] 02-12: Human verification checkpoint (Wave 6)
 
 ### Phase 3: Payment Processing
 **Goal**: Users can submit payments via wire/card/crypto with automated reconciliation, and receive distributions
@@ -107,11 +118,11 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 11/11 | Complete | 2026-01-26 |
-| 2. Investment Operations | 0/TBD | Not started | - |
+| 2. Investment Operations | 0/12 | Planning Complete | - |
 | 3. Payment Processing | 0/TBD | Not started | - |
 | 4. Operations Dashboard | 0/TBD | Not started | - |
