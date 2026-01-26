@@ -1,16 +1,18 @@
 /**
- * Authentication tRPC router for user registration flow.
+ * Authentication tRPC router for user registration and login.
  *
  * Handles:
  * - Password validation with HaveIBeenPwned breach check
  * - User registration with OTP verification
  * - MFA setup with TOTP
+ * - Login with MFA verification
+ * - Session management
  *
- * Meets AUTH-01 through AUTH-04 requirements.
+ * Meets AUTH-01 through AUTH-08 requirements.
  */
 
 import { z } from 'zod';
-import { router, publicProcedure } from '../trpc';
+import { router, publicProcedure, protectedProcedure } from '../trpc';
 import { TRPCError } from '@trpc/server';
 import { RegisterInputSchema, OTPVerifySchema, MFASetupSchema, MFAVerifySchema } from '@/lib/auth/types';
 import { validatePassword } from '@/lib/auth/password';
@@ -21,8 +23,11 @@ import {
   verifyTOTP,
   generateBackupCodes,
   hashBackupCode,
+  verifyBackupCode,
 } from '@/lib/auth/mfa';
 import { auditLog, AuditAction, EntityType } from '@/lib/audit';
+import { checkRateLimit, recordFailedLogin, clearFailedLogins, isAccountLocked } from '@/lib/security/rate-limiter';
+import { createSession } from '@/lib/auth/session';
 
 /**
  * Auth router with registration flow procedures.
@@ -332,5 +337,277 @@ export const authRouter = router({
         success: true,
         backupCodes, // Plaintext - user must save these now
       };
+    }),
+
+  // =========================================================================
+  // LOGIN FLOW (AUTH-05 through AUTH-08)
+  // =========================================================================
+
+  /**
+   * Step 1: Validate credentials (before MFA).
+   * Returns requiresMFA if user has MFA enabled.
+   */
+  login: publicProcedure
+    .input(z.object({
+      identifier: z.string().min(1, 'Email or phone is required'),
+      password: z.string().min(1, 'Password is required'),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      // Check if account is locked
+      const lockStatus = await isAccountLocked(input.identifier);
+      if (lockStatus.locked) {
+        throw new TRPCError({
+          code: 'FORBIDDEN',
+          message: `Account temporarily locked. Try again after ${lockStatus.lockedUntil?.toLocaleTimeString() || 'some time'}.`,
+        });
+      }
+
+      // Rate limiting
+      const rateLimit = await checkRateLimit(ctx.ipAddress || input.identifier, 'login');
+      if (!rateLimit.success) {
+        throw new TRPCError({
+          code: 'TOO_MANY_REQUESTS',
+          message: `Too many login attempts. Try again in ${rateLimit.retryAfter} seconds.`,
+        });
+      }
+
+      // Determine if identifier is email or phone
+      const isEmail = input.identifier.includes('@');
+
+      // Attempt sign in with Supabase Auth
+      const { data, error } = await ctx.supabase.auth.signInWithPassword({
+        ...(isEmail ? { email: input.identifier } : { phone: input.identifier }),
+        password: input.password,
+      });
+
+      if (error || !data.user) {
+        // Record failed attempt
+        await recordFailedLogin(input.identifier, ctx.ipAddress);
+
+        await auditLog({
+          tenantId: 'system',
+          userId: null,
+          action: AuditAction.LOGIN_FAILED,
+          entityType: EntityType.USER,
+          entityId: null,
+          oldValues: null,
+          newValues: { identifier: input.identifier, reason: error?.message || 'Invalid credentials' },
+          ipAddress: ctx.ipAddress,
+          userAgent: ctx.userAgent,
+        });
+
+        throw new TRPCError({
+          code: 'UNAUTHORIZED',
+          message: 'Invalid email/phone or password',
+        });
+      }
+
+      // Clear failed attempts on successful password verification
+      await clearFailedLogins(input.identifier);
+
+      // Get user's MFA status and tenant
+      const { data: user } = await ctx.adminSupabase
+        .from('users')
+        .select('id, tenant_id, mfa_secret, status')
+        .eq('id', data.user.id)
+        .single();
+
+      if (!user) {
+        throw new TRPCError({
+          code: 'NOT_FOUND',
+          message: 'User account not found',
+        });
+      }
+
+      // Check if account is active
+      if (user.status === 'suspended') {
+        await ctx.supabase.auth.signOut();
+        throw new TRPCError({
+          code: 'FORBIDDEN',
+          message: 'Your account has been suspended. Please contact support.',
+        });
+      }
+
+      if (user.status === 'pending_verification') {
+        await ctx.supabase.auth.signOut();
+        throw new TRPCError({
+          code: 'FORBIDDEN',
+          message: 'Please complete email/phone verification first.',
+        });
+      }
+
+      // Check if MFA is required
+      if (user.mfa_secret) {
+        // Don't create session yet - need MFA verification
+        return {
+          requiresMFA: true,
+          userId: data.user.id,
+          tenantId: user.tenant_id,
+        };
+      }
+
+      // No MFA - create session directly
+      const sessionId = await createSession(
+        data.user.id,
+        user.tenant_id,
+        ctx.ipAddress,
+        ctx.userAgent
+      );
+
+      await auditLog({
+        tenantId: user.tenant_id,
+        userId: data.user.id,
+        action: AuditAction.USER_LOGGED_IN,
+        entityType: EntityType.USER,
+        entityId: data.user.id,
+        oldValues: null,
+        newValues: { sessionId, mfa_verified: false },
+        ipAddress: ctx.ipAddress,
+        userAgent: ctx.userAgent,
+      });
+
+      return {
+        requiresMFA: false,
+        sessionId,
+        redirectTo: '/dashboard',
+      };
+    }),
+
+  /**
+   * Step 2: Verify MFA code during login.
+   * Creates session on successful verification.
+   */
+  verifyLoginMFA: publicProcedure
+    .input(z.object({
+      userId: z.string().uuid(),
+      tenantId: z.string().uuid(),
+      code: z.string().min(1, 'Code is required'),
+      isBackupCode: z.boolean().default(false),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      // Get user with MFA details
+      const { data: user } = await ctx.adminSupabase
+        .from('users')
+        .select('id, tenant_id, mfa_secret, mfa_backup_codes')
+        .eq('id', input.userId)
+        .single();
+
+      if (!user || !user.mfa_secret) {
+        throw new TRPCError({
+          code: 'NOT_FOUND',
+          message: 'User not found or MFA not configured',
+        });
+      }
+
+      let isValid = false;
+
+      if (input.isBackupCode) {
+        // Verify backup code
+        const codeIndex = await verifyBackupCode(input.code, user.mfa_backup_codes || []);
+
+        if (codeIndex >= 0) {
+          isValid = true;
+          // Remove used backup code
+          const backupCodes = [...(user.mfa_backup_codes || [])];
+          backupCodes.splice(codeIndex, 1);
+
+          await ctx.adminSupabase
+            .from('users')
+            .update({ mfa_backup_codes: backupCodes })
+            .eq('id', input.userId);
+        }
+      } else {
+        // Verify TOTP
+        isValid = await verifyTOTP(input.code, user.mfa_secret);
+      }
+
+      if (!isValid) {
+        await auditLog({
+          tenantId: user.tenant_id,
+          userId: input.userId,
+          action: AuditAction.LOGIN_FAILED,
+          entityType: EntityType.USER,
+          entityId: input.userId,
+          oldValues: null,
+          newValues: {
+            reason: 'Invalid MFA code',
+            isBackupCode: input.isBackupCode,
+          },
+          ipAddress: ctx.ipAddress,
+          userAgent: ctx.userAgent,
+        });
+
+        throw new TRPCError({
+          code: 'UNAUTHORIZED',
+          message: input.isBackupCode
+            ? 'Invalid backup code'
+            : 'Invalid verification code. Please try again.',
+        });
+      }
+
+      // MFA verified - create session
+      const sessionId = await createSession(
+        user.id,
+        user.tenant_id,
+        ctx.ipAddress,
+        ctx.userAgent
+      );
+
+      await auditLog({
+        tenantId: user.tenant_id,
+        userId: user.id,
+        action: AuditAction.USER_LOGGED_IN,
+        entityType: EntityType.USER,
+        entityId: user.id,
+        oldValues: null,
+        newValues: {
+          sessionId,
+          mfa_verified: true,
+          used_backup_code: input.isBackupCode,
+        },
+        ipAddress: ctx.ipAddress,
+        userAgent: ctx.userAgent,
+      });
+
+      // Also log MFA verification
+      await auditLog({
+        tenantId: user.tenant_id,
+        userId: user.id,
+        action: AuditAction.MFA_VERIFIED,
+        entityType: EntityType.USER,
+        entityId: user.id,
+        oldValues: null,
+        newValues: { method: input.isBackupCode ? 'backup_code' : 'totp' },
+        ipAddress: ctx.ipAddress,
+        userAgent: ctx.userAgent,
+      });
+
+      return {
+        success: true,
+        sessionId,
+        redirectTo: '/dashboard',
+      };
+    }),
+
+  /**
+   * Logout - sign out and invalidate session.
+   */
+  logout: protectedProcedure
+    .mutation(async ({ ctx }) => {
+      await ctx.supabase.auth.signOut();
+
+      await auditLog({
+        tenantId: ctx.tenantId,
+        userId: ctx.user.id,
+        action: AuditAction.USER_LOGGED_OUT,
+        entityType: EntityType.USER,
+        entityId: ctx.user.id,
+        oldValues: null,
+        newValues: null,
+        ipAddress: ctx.ipAddress,
+        userAgent: ctx.userAgent,
+      });
+
+      return { success: true };
     }),
 });

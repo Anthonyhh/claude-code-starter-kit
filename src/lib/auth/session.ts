@@ -10,7 +10,7 @@
  */
 
 import { createAdminClient } from '@/lib/supabase/server';
-import UAParser from 'ua-parser-js';
+import { UAParser } from 'ua-parser-js';
 import { auditLog } from '@/lib/audit';
 import { AuditAction, EntityType } from '@/lib/audit/types';
 
