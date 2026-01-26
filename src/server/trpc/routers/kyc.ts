@@ -17,9 +17,15 @@ import {
   CompleteUploadSchema,
   ProofOfAddressUploadSchema,
   SubmitKYCSchema,
+  DetailedAttestationSchema,
   type KYCSubmissionSummary,
   type KYCStatus,
 } from '@/lib/kyc/types';
+import {
+  validateAttestation,
+  REQUIRED_ACKNOWLEDGMENTS,
+  type AttestationSubmission,
+} from '@/lib/kyc/attestation';
 import { auditLog, AuditAction, EntityType } from '@/lib/audit';
 
 /**
@@ -472,6 +478,180 @@ export const kycRouter = router({
       documentType: submission.document_type,
       expiresAt: new Date(submission.expires_at!),
       approvedAt: submission.reviewed_at ? new Date(submission.reviewed_at) : null,
+    };
+  }),
+
+  // =========================================================================
+  // ATTESTATION PROCEDURES (KYC-09)
+  // =========================================================================
+
+  /**
+   * Get attestation requirements and current status.
+   */
+  getAttestationRequirements: protectedProcedure.query(async ({ ctx }) => {
+    // Check if user has an active attestation
+    const { data: submission } = await ctx.adminSupabase
+      .from('kyc_submissions')
+      .select('id, attestation_criteria, attestation_signature, attestation_signed_at, status')
+      .eq('user_id', ctx.user.id)
+      .eq('tenant_id', ctx.tenantId)
+      .in('status', ['pending', 'under_review', 'approved'])
+      .not('attestation_signed_at', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    return {
+      hasExistingAttestation: !!submission?.attestation_signed_at,
+      existingCriteria: submission?.attestation_criteria as string | null,
+      requirements: REQUIRED_ACKNOWLEDGMENTS.map((a) => ({
+        id: a.id,
+        text: a.text,
+      })),
+    };
+  }),
+
+  /**
+   * Submit detailed accredited investor attestation.
+   * This is the full attestation with criteria selection, acknowledgments, and signature.
+   */
+  submitAttestation: protectedProcedure
+    .input(DetailedAttestationSchema)
+    .mutation(async ({ ctx, input }) => {
+      // Build attestation submission for validation
+      const attestation: AttestationSubmission = {
+        criteria: input.criteria,
+        criteriaDetails: input.criteriaDetails,
+        acknowledgments: input.acknowledgments,
+        signature: input.signature,
+        signedAt: input.signedAt,
+      };
+
+      // Validate attestation
+      const validation = validateAttestation(attestation);
+      if (!validation.valid) {
+        throw new TRPCError({
+          code: 'BAD_REQUEST',
+          message: validation.errors.join('. '),
+        });
+      }
+
+      // Get or create KYC submission
+      const { data: existing } = await ctx.adminSupabase
+        .from('kyc_submissions')
+        .select('id, status')
+        .eq('user_id', ctx.user.id)
+        .eq('tenant_id', ctx.tenantId)
+        .in('status', ['pending', 'rejected'])
+        .maybeSingle();
+
+      let submissionId: string;
+
+      if (existing) {
+        submissionId = existing.id;
+
+        // Update existing submission with attestation
+        const { error } = await ctx.adminSupabase
+          .from('kyc_submissions')
+          .update({
+            accredited_investor_attestation: true,
+            attestation_criteria: input.criteria,
+            attestation_details: input.criteriaDetails,
+            attestation_signature: input.signature,
+            attestation_signed_at: input.signedAt,
+            attestation_ip_address: ctx.ipAddress,
+            attestation_user_agent: ctx.userAgent,
+          })
+          .eq('id', existing.id);
+
+        if (error) {
+          throw new TRPCError({
+            code: 'INTERNAL_SERVER_ERROR',
+            message: 'Failed to save attestation',
+          });
+        }
+      } else {
+        // Create new submission with attestation
+        const { data: newSubmission, error } = await ctx.adminSupabase
+          .from('kyc_submissions')
+          .insert({
+            user_id: ctx.user.id,
+            tenant_id: ctx.tenantId,
+            document_type: 'passport', // Default, will be updated during document upload
+            status: 'pending',
+            accredited_investor_attestation: true,
+            attestation_criteria: input.criteria,
+            attestation_details: input.criteriaDetails,
+            attestation_signature: input.signature,
+            attestation_signed_at: input.signedAt,
+            attestation_ip_address: ctx.ipAddress,
+            attestation_user_agent: ctx.userAgent,
+          })
+          .select('id')
+          .single();
+
+        if (error || !newSubmission) {
+          throw new TRPCError({
+            code: 'INTERNAL_SERVER_ERROR',
+            message: 'Failed to create KYC submission',
+          });
+        }
+
+        submissionId = newSubmission.id;
+      }
+
+      // Audit log
+      await auditLog({
+        tenantId: ctx.tenantId,
+        userId: ctx.user.id,
+        action: AuditAction.KYC_SUBMITTED,
+        entityType: EntityType.KYC,
+        entityId: submissionId,
+        oldValues: null,
+        newValues: {
+          attestation_criteria: input.criteria,
+          acknowledgments_count: input.acknowledgments.length,
+          signed_at: input.signedAt,
+          step: 'attestation',
+        },
+        ipAddress: ctx.ipAddress,
+        userAgent: ctx.userAgent,
+      });
+
+      return {
+        success: true,
+        submissionId,
+        nextStep: 'identity_document',
+      };
+    }),
+
+  /**
+   * Get current attestation details for display.
+   */
+  getAttestation: protectedProcedure.query(async ({ ctx }) => {
+    const { data: submission } = await ctx.adminSupabase
+      .from('kyc_submissions')
+      .select(
+        'id, attestation_criteria, attestation_details, attestation_signature, attestation_signed_at, status'
+      )
+      .eq('user_id', ctx.user.id)
+      .eq('tenant_id', ctx.tenantId)
+      .not('attestation_signed_at', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (!submission) {
+      return null;
+    }
+
+    return {
+      id: submission.id,
+      criteria: submission.attestation_criteria as string,
+      criteriaDetails: submission.attestation_details as Record<string, unknown>,
+      signature: submission.attestation_signature as string,
+      signedAt: new Date(submission.attestation_signed_at!),
+      status: submission.status as KYCStatus,
     };
   }),
 

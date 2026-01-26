@@ -185,13 +185,46 @@ export const ProofOfAddressUploadSchema = z.object({
 export type ProofOfAddressUploadInput = z.infer<typeof ProofOfAddressUploadSchema>;
 
 /**
- * Schema for submitting KYC for review.
+ * Schema for submitting KYC for review (basic attestation).
  */
 export const SubmitKYCSchema = z.object({
   /** Attests they meet accredited investor requirements */
   accreditedInvestorAttestation: z.boolean(),
 });
 export type SubmitKYCInput = z.infer<typeof SubmitKYCSchema>;
+
+/**
+ * Schema for detailed accredited investor attestation (KYC-09).
+ * Used for the full attestation form.
+ */
+export const DetailedAttestationSchema = z.object({
+  /** Selected qualification criterion */
+  criteria: z.enum(['income', 'net_worth', 'professional']),
+
+  /** Additional details for the selected criterion */
+  criteriaDetails: z.object({
+    /** For income: approximate annual income range */
+    incomeRange: z.enum(['600k-1m', '1m-2m', '2m-5m', '5m+']).optional(),
+    /** For net worth: approximate net worth range */
+    netWorthRange: z.enum(['1m-2m', '2m-5m', '5m-10m', '10m+']).optional(),
+    /** For professional: years of experience */
+    yearsExperience: z.number().min(0).max(50).optional(),
+    /** For professional: certifications held */
+    certifications: z.array(z.string()).optional(),
+    /** For professional: current/former employer */
+    employer: z.string().optional(),
+  }),
+
+  /** All acknowledgment IDs that were accepted */
+  acknowledgments: z.array(z.string()),
+
+  /** Electronic signature (typed name) */
+  signature: z.string().min(2),
+
+  /** Timestamp of signature */
+  signedAt: z.string(),
+});
+export type DetailedAttestationInput = z.infer<typeof DetailedAttestationSchema>;
 
 // ============================================================================
 // KYC STATUS TYPES

@@ -191,6 +191,14 @@ model KYCSubmission {
   proofOfAddressQuality         Float?       @map("proof_of_address_quality")
   accreditedInvestorAttestation Boolean      @default(false) @map("accredited_investor_attestation")
 
+  // Detailed attestation fields (KYC-09)
+  attestationCriteria    String?  @map("attestation_criteria") // income, net_worth, professional
+  attestationDetails     Json?    @map("attestation_details")  // Criteria-specific details
+  attestationSignature   String?  @map("attestation_signature")
+  attestationSignedAt    DateTime? @map("attestation_signed_at")
+  attestationIpAddress   String?  @map("attestation_ip_address")
+  attestationUserAgent   String?  @map("attestation_user_agent")
+
   // Compliance checks
   sanctionsCheckStatus CheckStatus @default(pending) @map("sanctions_check_status")
   sanctionsCheckDate   DateTime?   @map("sanctions_check_date")
@@ -202,8 +210,10 @@ model KYCSubmission {
   reviewedAt      DateTime? @map("reviewed_at")
   rejectionReason String?   @map("rejection_reason")
 
-  // Expiration (12 months from approval for Saudi CMA compliance)
-  expiresAt DateTime? @map("expires_at")
+  // Expiration (12 months from approval for Saudi CMA compliance - KYC-10)
+  expiresAt           DateTime? @map("expires_at")
+  expiryWarningsSent  Int       @default(0) @map("expiry_warnings_sent")
+  lastExpiryWarnedAt  DateTime? @map("last_expiry_warned_at")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -217,6 +227,7 @@ model KYCSubmission {
   @@index([userId, tenantId])
   @@index([status])
   @@index([tenantId, status])
+  @@index([expiresAt])
   @@map("kyc_submissions")
 }
 
