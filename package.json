@@ -22,7 +22,7 @@
     "@upstash/redis": "^1.36.1",
     "date-fns": "^4.1.0",
     "decimal.js": "^10.6.0",
-    "next": "^15.1.6",
+    "next": "^15.5.25",
     "otplib": "^13.2.0",
     "pdfkit": "^0.17.2",
     "prisma": "^5.22.0",
